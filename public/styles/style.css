@@ -58,7 +58,7 @@ a {
 
 /*
  * Wide screens: three bands, in the same order as the HTML.
- * 1. The tool (header and search) keeps its narrow width in the left half.
+ * 1. The tool (header and search) is a narrow block, centered.
  * 2. Word ideas (trending, Nyord) use the full width.
  * 3. Help (examples, MCP) sits side by side.
  */
@@ -72,8 +72,8 @@ a {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     grid-template-areas:
-      "header ."
-      "search ."
+      "header header"
+      "search search"
       "trending trending"
       "nyord nyord"
       "example mcp";
@@ -85,6 +85,12 @@ a {
   }
   .index-page__search {
     grid-area: search;
+  }
+  .index-page > header,
+  .index-page__search {
+    justify-self: center;
+    width: 100%;
+    max-width: 30rem;
   }
   .index-page__trending {
     grid-area: trending;
