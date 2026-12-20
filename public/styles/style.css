@@ -58,21 +58,24 @@ a {
 
 /*
  * Wide screens: narrow, wide, narrow, in the same order as the HTML.
- * The tool and help sections are narrow centered blocks, while
- * examples and word ideas (trending, Nyord) use the full width.
+ * The tool (header, search) is a 30rem centered block, examples and
+ * word ideas (trending, Nyord) use the full width, and the MCP section
+ * and footer share a 40rem centered block.
  */
 @media (min-width: 64rem) {
   .content:has(> .index-page) {
     max-width: 60rem;
   }
 
-  body:has(.index-page) .footer {
-    max-width: 40rem;
+  .index-page > header,
+  .index-page__search {
+    max-width: 30rem;
+    margin-inline: auto;
   }
 
-  .index-page
-    > :not(.index-page__example, .index-page__trending, .index-page__nyord) {
-    max-width: 30rem;
+  .index-page__mcp,
+  body:has(.index-page) .footer {
+    max-width: 40rem;
     margin-inline: auto;
   }
 
