@@ -66,6 +66,10 @@ a {
     max-width: 60rem;
   }
 
+  body:has(.index-page) .footer {
+    max-width: 40rem;
+  }
+
   .index-page
     > :not(.index-page__example, .index-page__trending, .index-page__nyord) {
     max-width: 30rem;
