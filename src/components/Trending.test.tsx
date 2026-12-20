@@ -38,7 +38,7 @@ describe("Trending", () => {
 
     const item = screen.getAllByRole("listitem")[1];
     expect(item).toHaveTextContent(
-      "Grått och regnigt i södra Sverige under julveckan.",
+      "Grått och regnigt i södra Sverige under julveckan",
     );
     const source = within(item).getByRole("link", { name: "SVT" });
     expect(source).toHaveAttribute(
@@ -46,6 +46,33 @@ describe("Trending", () => {
       "https://www.svt.se/nyheter/slaskjul/",
     );
   });
+
+  test("binds the reason to the source with a word", () => {
+    render(<Trending items={items} random={() => 0} />);
+
+    expect(screen.getAllByRole("listitem")[1]).toHaveTextContent(
+      "Grått och regnigt i södra Sverige under julveckan, enligt SVT.",
+    );
+  });
+
+  test.each([0, 0.5, 0.99])(
+    "uses a different binding word for each of three items (random %s)",
+    (value) => {
+      const threeItems = [
+        ...items,
+        { ...items[0], word: "tredjeord", url: "https://www.sr.se/" },
+      ];
+      render(<Trending items={threeItems} random={() => value} />);
+
+      const words = screen
+        .getAllByRole("listitem")
+        .map(
+          (item) =>
+            item.textContent?.match(/, (rapporterar|enligt|skriver) /)?.[1],
+        );
+      expect(words.sort()).toEqual(["enligt", "rapporterar", "skriver"]);
+    },
+  );
 
   test("links to all words from the news", () => {
     render(<Trending items={items} />);
