@@ -1,7 +1,12 @@
 import Nyord from "../components/Nyord";
 import SearchForm from "../components/SearchForm";
+import Trending, { type TrendingItem } from "../components/Trending";
 
-const Index = () => (
+interface Props {
+  trending?: TrendingItem[];
+}
+
+const Index = ({ trending = [] }: Props) => (
   <>
     <header data-testid="header">
       <h1 className="title">isfree.se</h1>
@@ -14,6 +19,11 @@ const Index = () => (
     <section className="index-page__search">
       <SearchForm />
     </section>
+    {trending.length > 0 && (
+      <section className="index-page__trending">
+        <Trending items={trending} />
+      </section>
+    )}
     <section className="index-page__example">
       <h2 className="example__title">Andra exempel</h2>
       <ul className="example__list">

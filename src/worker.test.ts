@@ -34,6 +34,15 @@ describe("isfree.se", () => {
         '<p class="footer__version" data-nosnippet="true">',
       );
     });
+
+    test("shows six trending words", async () => {
+      const res = await worker.request("/", {}, env);
+      const body = await res.text();
+      expect(body).toContain("Just nu i nyheterna");
+      expect(
+        body.match(/class="example__list-item trending__item"/g),
+      ).toHaveLength(6);
+    });
   });
 
   describe("GET /domain without .se suffix", () => {

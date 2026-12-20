@@ -8,7 +8,7 @@ export default defineConfig({
   plugins: [react({ jsxImportSource: "react" })],
   test: {
     exclude: ["./src/index.test.ts"],
-    include: ["./src/pages/*.test.tsx", "./src/components/*.test.tsx"],
+    include: ["./src/pages/*.test.tsx", "./src/components/*.test.ts?(x)"],
     globals: true,
     environment: "jsdom",
     setupFiles: ["./vitest-setup.ts"],

@@ -1,0 +1,55 @@
+import { render, screen, within } from "@testing-library/react";
+import { describe, expect, test } from "vitest";
+import Trending from "./Trending.tsx";
+
+const items = [
+  {
+    word: "lokbumerang",
+    reason: "Trafikverket sålde sin gamla snöslunga och hyrde tillbaka den.",
+    url: "https://www.dn.se/ekonomi/trafikverket-salde-lok/",
+    source: "DN",
+  },
+  {
+    word: "slaskjul",
+    reason: "Grått och regnigt i södra Sverige under julveckan.",
+    url: "https://www.svt.se/nyheter/slaskjul/",
+    source: "SVT",
+  },
+];
+
+describe("Trending", () => {
+  test("renders a heading", () => {
+    render(<Trending items={items} />);
+
+    expect(
+      screen.getByRole("heading", { level: 2, name: "Just nu i nyheterna" }),
+    ).toBeInTheDocument();
+  });
+
+  test("renders each word as a link to its domain page", () => {
+    render(<Trending items={items} />);
+
+    const link = screen.getByRole("link", { name: "lokbumerang.se" });
+    expect(link).toHaveAttribute("href", "/lokbumerang");
+  });
+
+  test("renders the reason and a link to the source article", () => {
+    render(<Trending items={items} />);
+
+    const item = screen.getAllByRole("listitem")[1];
+    expect(item).toHaveTextContent(
+      "Grått och regnigt i södra Sverige under julveckan.",
+    );
+    const source = within(item).getByRole("link", { name: "SVT" });
+    expect(source).toHaveAttribute(
+      "href",
+      "https://www.svt.se/nyheter/slaskjul/",
+    );
+  });
+
+  test("renders nothing without items", () => {
+    const { container } = render(<Trending items={[]} />);
+
+    expect(container).toBeEmptyDOMElement();
+  });
+});

@@ -2,6 +2,8 @@ import { Hono } from "hono";
 import { jsxRenderer } from "hono/jsx-renderer";
 import Layout, { type Props as LayoutProps } from "./components/Layout";
 import { allMostRecentFirst as allNyordYears } from "./components/nyord-data";
+import pickRandom from "./components/pickRandom";
+import trendingItems from "./components/trending-data";
 import Domain from "./pages/Domain";
 import Index from "./pages/Index";
 import seFreeLocal from "./seFreeLocal";
@@ -40,7 +42,9 @@ app.get(
   jsxRenderer((props) => <Layout trunkver={trunkver.version} {...props} />),
 );
 
-app.get("/", (c) => c.render(<Index />, {}));
+app.get("/", (c) =>
+  c.render(<Index trending={pickRandom(trendingItems, 6)} />, {}),
+);
 
 app.get("/sitemap.xml", (c) => {
   const baseUrl = "https://isfree.se";
