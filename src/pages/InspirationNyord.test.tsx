@@ -1,0 +1,41 @@
+import { render, screen, within } from "@testing-library/react";
+import { describe, expect, test } from "vitest";
+import InspirationNyord from "./InspirationNyord.tsx";
+
+describe("InspirationNyord", () => {
+  test("renders a heading", () => {
+    render(<InspirationNyord />);
+
+    expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("Nyord");
+  });
+
+  test("renders one heading per year, most recent first", () => {
+    render(<InspirationNyord />);
+
+    const years = screen
+      .getAllByRole("heading", { level: 2 })
+      .map((heading) => heading.textContent);
+    expect(years).toEqual([
+      "Nyord 2025",
+      "Nyord 2024",
+      "Nyord 2023",
+      "Nyord 2022",
+      "Nyord 2021",
+    ]);
+  });
+
+  test("links each year to its nyordslista and each word to its domain page", () => {
+    render(<InspirationNyord />);
+
+    const year = screen.getByRole("region", { name: "Nyord 2025" });
+    expect(
+      within(year).getByRole("link", { name: "nyordslistan\u00a02025" }),
+    ).toHaveAttribute(
+      "href",
+      "https://www.isof.se/svenska-spraket/nyord/nyordslistan-2025",
+    );
+    expect(
+      within(year).getByRole("link", { name: "vibbkodning.se" }),
+    ).toHaveAttribute("href", "/vibbkodning");
+  });
+});

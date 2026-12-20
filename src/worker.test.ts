@@ -291,5 +291,32 @@ describe("isfree.se", () => {
       const body = await res.text();
       expect(body).toContain("<loc>https://isfree.se/example.se</loc>");
     });
+
+    test("contains the nyord page in the sitemap", async () => {
+      const res = await worker.request("/sitemap.xml", {}, env);
+      const body = await res.text();
+      expect(body).toContain("<loc>https://isfree.se/inspiration/nyord</loc>");
+    });
+  });
+
+  describe("GET /inspiration/nyord", () => {
+    test("returns 200", async () => {
+      const res = await worker.request("/inspiration/nyord", {}, env);
+      expect(res.status).toBe(200);
+    });
+
+    test("has a title", async () => {
+      const res = await worker.request("/inspiration/nyord", {}, env);
+      const body = await res.text();
+      expect(body).toContain(
+        "<title>Nyord som .se-domäner, år för år | isfree.se</title>",
+      );
+    });
+
+    test("is indexable", async () => {
+      const res = await worker.request("/inspiration/nyord", {}, env);
+      const body = await res.text();
+      expect(body).toContain('<meta name="robots" content="index, follow"/>');
+    });
   });
 });

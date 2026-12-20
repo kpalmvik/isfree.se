@@ -6,6 +6,7 @@ import pickRandom from "./components/pickRandom";
 import trendingItems from "./components/trending-data";
 import Domain from "./pages/Domain";
 import Index from "./pages/Index";
+import InspirationNyord from "./pages/InspirationNyord";
 import seFreeLocal from "./seFreeLocal";
 import trunkver from "./trunkver.json";
 
@@ -46,11 +47,18 @@ app.get("/", (c) =>
   c.render(<Index trending={pickRandom(trendingItems, 3)} />, {}),
 );
 
+app.get("/inspiration/nyord", (c) =>
+  c.render(<InspirationNyord />, {
+    pageTitlePrefix: "Nyord som .se-domäner, år för år",
+  }),
+);
+
 app.get("/sitemap.xml", (c) => {
   const baseUrl = "https://isfree.se";
 
   const urls = [
     `${baseUrl}/`,
+    `${baseUrl}/inspiration/nyord`,
     ...indexableDomain.map(
       (domain) => `${baseUrl}/${encodeURIComponent(domain)}`,
     ),
