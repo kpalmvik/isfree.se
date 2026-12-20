@@ -93,6 +93,10 @@ a {
     grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
     column-gap: 3rem;
   }
+
+  .index-page .nyord__list {
+    grid-template-columns: repeat(3, 1fr);
+  }
 }
 
 .search-form {

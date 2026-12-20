@@ -44,13 +44,13 @@ describe("isfree.se", () => {
       ).toHaveLength(3);
     });
 
-    test("shows three words from the latest nyordslista", async () => {
+    test("shows six words from the latest nyordslista", async () => {
       const res = await worker.request("/", {}, env);
       const body = await res.text();
       expect(body).toContain("Nyord 2025");
       expect(
         body.match(/class="example__list-item nyord__item"/g),
-      ).toHaveLength(3);
+      ).toHaveLength(6);
       expect(body).toContain('href="/inspiration/nyord"');
     });
   });
