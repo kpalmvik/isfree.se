@@ -57,9 +57,10 @@ a {
 }
 
 /*
- * Wide screens: how-to sections on the left, word suggestions on the right.
- * The 1fr row soaks up the height difference between example and trending,
- * so neither column gets a gap. DOM order (and thus mobile order) is unchanged.
+ * Wide screens: three bands, in the same order as the HTML.
+ * 1. The tool (header and search) keeps its narrow width in the left half.
+ * 2. Word ideas (trending, Nyord) use the full width.
+ * 3. Help (examples, MCP) sits side by side.
  */
 @media (min-width: 64rem) {
   .content:has(> .index-page),
@@ -70,15 +71,13 @@ a {
   .index-page {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    grid-template-rows: auto auto auto 1fr auto;
     grid-template-areas:
-      "header header"
-      "search search"
-      "example trending"
-      "mcp trending"
-      "mcp nyord";
+      "header ."
+      "search ."
+      "trending trending"
+      "nyord nyord"
+      "example mcp";
     column-gap: 3rem;
-    align-items: start;
   }
 
   .index-page > header {
@@ -87,17 +86,27 @@ a {
   .index-page__search {
     grid-area: search;
   }
-  .index-page__example {
-    grid-area: example;
+  .index-page__trending {
+    grid-area: trending;
   }
   .index-page__nyord {
     grid-area: nyord;
   }
+  .index-page__example {
+    grid-area: example;
+  }
   .index-page__mcp {
     grid-area: mcp;
   }
-  .index-page__trending {
-    grid-area: trending;
+
+  .index-page .trending__list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+    column-gap: 3rem;
+  }
+
+  .index-page .example__list--columns {
+    columns: 4;
   }
 }
 

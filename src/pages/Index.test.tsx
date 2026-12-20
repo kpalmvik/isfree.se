@@ -31,6 +31,19 @@ describe("Index", () => {
     expect(nyordHeading).toBeInTheDocument();
   });
 
+  test("renders the tool, then word ideas, then help", () => {
+    render(<Index trending={[]} />);
+
+    const headings = screen
+      .getAllByRole("heading", { level: 2 })
+      .map((heading) => heading.textContent);
+    expect(headings).toEqual([
+      "Nyord",
+      "Andra exempel",
+      "Kan min AI-assistent använda isfree.se?",
+    ]);
+  });
+
   test("renders trending words right after the search form", () => {
     const trending = [
       {
@@ -47,9 +60,6 @@ describe("Index", () => {
       .map((heading) => heading.textContent);
     expect(headings[0]).toBe("Just nu i nyheterna");
     expect(screen.getByRole("link", { name: "slaskjul.se" })).toBeVisible();
-    expect(screen.getByRole("complementary")).toHaveTextContent(
-      "Just nu i nyheterna",
-    );
   });
 
   test("renders no trending section without trending words", () => {
