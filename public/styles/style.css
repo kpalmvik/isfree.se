@@ -192,6 +192,15 @@ a {
   margin-bottom: 0.1rem;
 }
 
+.trending__list {
+  list-style: none;
+  padding-left: 0;
+}
+
+.trending__item {
+  margin-bottom: 0.75rem;
+}
+
 .nyord-years {
   display: flex;
   flex-direction: row;
