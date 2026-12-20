@@ -23,5 +23,14 @@
   "assist": {
     "enabled": true,
     "actions": { "source": { "organizeImports": "on" } }
-  }
+  },
+  "overrides": [
+    {
+      "includes": ["**/*.jsonc"],
+      "json": {
+        "parser": { "allowComments": true, "allowTrailingCommas": true },
+        "formatter": { "trailingCommas": "all" }
+      }
+    }
+  ]
 }

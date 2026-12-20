@@ -10,7 +10,7 @@ export default defineConfig({
       );
 
       return {
-        wrangler: { configPath: "./wrangler.toml" },
+        wrangler: { configPath: "./wrangler.jsonc" },
         // Test-only binding so the setup file can apply the migrations.
         miniflare: { bindings: { TEST_MIGRATIONS: migrations } },
       };
