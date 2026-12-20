@@ -10,8 +10,8 @@ interface Props {
 const InspirationJustNu = ({ runDate, items }: Props) => (
   <div className="just-nu-page">
     <PageHeader title="Just nu i nyheterna">
-      Ord som kunde ha myntats i veckans nyheter. Kanske är något av dem ledigt
-      som .se-domän?
+      Ord som kunde ha myntats i nyhetsflödet. Kanske är något av dem ledigt som
+      .se-domän?
     </PageHeader>
     {runDate && (
       <h2 className="example__title">
