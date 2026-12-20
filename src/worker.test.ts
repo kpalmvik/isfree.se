@@ -35,13 +35,13 @@ describe("isfree.se", () => {
       );
     });
 
-    test("shows six trending words", async () => {
+    test("shows three trending words", async () => {
       const res = await worker.request("/", {}, env);
       const body = await res.text();
       expect(body).toContain("Just nu i nyheterna");
       expect(
         body.match(/class="example__list-item trending__item"/g),
-      ).toHaveLength(6);
+      ).toHaveLength(3);
     });
   });
 

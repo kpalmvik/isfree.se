@@ -43,7 +43,7 @@ app.get(
 );
 
 app.get("/", (c) =>
-  c.render(<Index trending={pickRandom(trendingItems, 6)} />, {}),
+  c.render(<Index trending={pickRandom(trendingItems, 3)} />, {}),
 );
 
 app.get("/sitemap.xml", (c) => {
