@@ -257,6 +257,20 @@ a {
   text-align: right;
 }
 
+/*
+ * Just nu page: each item is a small block (word, reason, source), so lines
+ * within an item sit tighter than the space between items. The list starts
+ * as far below the intro as the Nyord page's first heading does.
+ */
+.just-nu-page .trending__list {
+  margin-top: 1.5rem;
+}
+
+.just-nu-page .trending__item {
+  line-height: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
 .footer {
   max-width: 30rem;
   margin: 0 auto;
