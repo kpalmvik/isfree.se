@@ -7,7 +7,7 @@ interface Props {
 }
 
 const Index = ({ trending = [] }: Props) => (
-  <>
+  <div className="index-page">
     <header data-testid="header">
       <h1 className="title">isfree.se</h1>
       <p className="instructions">
@@ -20,9 +20,9 @@ const Index = ({ trending = [] }: Props) => (
       <SearchForm />
     </section>
     {trending.length > 0 && (
-      <section className="index-page__trending">
+      <aside className="index-page__trending">
         <Trending items={trending} />
-      </section>
+      </aside>
     )}
     <section className="index-page__example">
       <h2 className="example__title">Andra exempel</h2>
@@ -50,7 +50,7 @@ const Index = ({ trending = [] }: Props) => (
     <section className="index-page__nyord">
       <Nyord />
     </section>
-    <section>
+    <section className="index-page__mcp">
       <h2 className="example__title">
         Kan min AI-assistent använda isfree.se?
       </h2>
@@ -64,7 +64,7 @@ const Index = ({ trending = [] }: Props) => (
         svensk .se-domän är ledig.
       </p>
     </section>
-  </>
+  </div>
 );
 
 export default Index;

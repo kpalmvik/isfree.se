@@ -47,6 +47,9 @@ describe("Index", () => {
       .map((heading) => heading.textContent);
     expect(headings[0]).toBe("Just nu i nyheterna");
     expect(screen.getByRole("link", { name: "slaskjul.se" })).toBeVisible();
+    expect(screen.getByRole("complementary")).toHaveTextContent(
+      "Just nu i nyheterna",
+    );
   });
 
   test("renders no trending section without trending words", () => {

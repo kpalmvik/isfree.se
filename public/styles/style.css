@@ -56,6 +56,51 @@ a {
   padding: 2rem 0 1rem;
 }
 
+/*
+ * Wide screens: how-to sections on the left, word suggestions on the right.
+ * The 1fr row soaks up the height difference between example and trending,
+ * so neither column gets a gap. DOM order (and thus mobile order) is unchanged.
+ */
+@media (min-width: 64rem) {
+  .content:has(> .index-page),
+  body:has(.index-page) .footer {
+    max-width: 60rem;
+  }
+
+  .index-page {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: auto auto auto 1fr auto;
+    grid-template-areas:
+      "header header"
+      "search search"
+      "example trending"
+      "mcp trending"
+      "mcp nyord";
+    column-gap: 3rem;
+    align-items: start;
+  }
+
+  .index-page > header {
+    grid-area: header;
+  }
+  .index-page__search {
+    grid-area: search;
+  }
+  .index-page__example {
+    grid-area: example;
+  }
+  .index-page__nyord {
+    grid-area: nyord;
+  }
+  .index-page__mcp {
+    grid-area: mcp;
+  }
+  .index-page__trending {
+    grid-area: trending;
+  }
+}
+
 .search-form {
   display: flex;
   flex-direction: row;
