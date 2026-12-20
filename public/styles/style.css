@@ -200,6 +200,7 @@ a {
   margin-bottom: 0.1rem;
 }
 
+.index-page__example .example__list,
 .trending__list {
   list-style: none;
   padding-left: 0;
