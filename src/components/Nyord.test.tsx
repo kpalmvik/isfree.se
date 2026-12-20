@@ -28,7 +28,7 @@ describe("Nyord", () => {
     render(<Nyord year="2025" words={words} />);
 
     expect(
-      screen.getByRole("link", { name: "Alla nyordslistor →" }),
+      screen.getByRole("link", { name: "Fler nyord" }),
     ).toHaveAttribute("href", "/inspiration/nyord");
   });
 });

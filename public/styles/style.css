@@ -285,6 +285,10 @@ a {
   font-size: 0.8rem;
 }
 
+.nyord__more {
+  text-align: right;
+}
+
 .nyord-page__back {
   margin-top: 2rem;
 }

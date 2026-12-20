@@ -15,8 +15,8 @@ const Nyord = ({ year, words }: Props) => (
         </li>
       ))}
     </ul>
-    <p className="example__text">
-      <a href="/inspiration/nyord">Alla nyordslistor →</a>
+    <p className="example__text nyord__more">
+      <a href="/inspiration/nyord">Fler nyord</a>
     </p>
   </>
 );
