@@ -6,6 +6,7 @@ import pickRandom from "./components/pickRandom";
 import trendingItems from "./components/trending-data";
 import Domain from "./pages/Domain";
 import Index from "./pages/Index";
+import Inspiration from "./pages/Inspiration";
 import InspirationJustNu from "./pages/InspirationJustNu";
 import InspirationNyord from "./pages/InspirationNyord";
 import seFreeLocal from "./seFreeLocal";
@@ -59,6 +60,12 @@ app.get("/", (c) => {
   );
 });
 
+app.get("/inspiration", (c) =>
+  c.render(<Inspiration />, {
+    pageTitlePrefix: "Inspiration till nya .se-domäner",
+  }),
+);
+
 app.get("/inspiration/nyord", (c) =>
   c.render(<InspirationNyord />, {
     pageTitlePrefix: "Nyord som .se-domäner, år för år",
@@ -76,6 +83,7 @@ app.get("/sitemap.xml", (c) => {
 
   const urls = [
     `${baseUrl}/`,
+    `${baseUrl}/inspiration`,
     `${baseUrl}/inspiration/nyord`,
     `${baseUrl}/inspiration/just-nu`,
     ...indexableDomain.map(
