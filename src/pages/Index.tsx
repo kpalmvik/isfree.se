@@ -20,7 +20,6 @@ const Index = ({ trending = [] }: Props) => (
       <SearchForm />
     </section>
     <section className="index-page__example">
-      <h2 className="example__title">Andra exempel</h2>
       <ul className="example__list">
         <li className="example__list-item">
           <a href="/isfree" className="url">

@@ -46,12 +46,31 @@ describe("Index", () => {
       .getAllByRole("heading", { level: 2 })
       .map((heading) => heading.textContent);
     expect(headings).toEqual([
-      "Andra exempel",
       "Just nu i nyheterna",
       "Nyord",
       "Kan min AI-assistent använda isfree.se?",
     ]);
     expect(screen.getByRole("link", { name: "slaskjul.se" })).toBeVisible();
+  });
+
+  test("renders example lookups right after the search form", () => {
+    const trending = [
+      {
+        word: "slaskjul",
+        reason: "Grått och regnigt i södra Sverige under julveckan.",
+        url: "https://www.svt.se/nyheter/slaskjul/",
+        source: "SVT",
+      },
+    ];
+    render(<Index trending={trending} />);
+
+    const search = screen.getByRole("textbox");
+    const firstExample = screen.getByRole("link", { name: "isfree.se" });
+    expect(search.closest("section")?.nextElementSibling).toContainElement(
+      firstExample,
+    );
+    expect(screen.getByRole("link", { name: "ledig-doman.se" })).toBeVisible();
+    expect(screen.getByRole("link", { name: "🦄.se" })).toBeVisible();
   });
 
   test("renders no trending section without trending words", () => {
