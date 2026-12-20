@@ -3,14 +3,14 @@ main = "src/worker.tsx"
 compatibility_date = "2025-01-24"
 assets = { directory = "public" }
 workers_dev = false
-
-[env.production]
 routes = [
   { pattern = "isfree.se", custom_domain = true }
 ]
 
 [env.staging]
 workers_dev = true
+# Routes are inherited by environments; keep isfree.se on the top-level Worker.
+routes = []
 
 [observability]
 enabled = true
@@ -21,24 +21,3 @@ enabled = true
 
 [observability.issues]
 enabled = true
-
-# compatibility_flags = [ "nodejs_compat" ]
-
-# [vars]
-# MY_VAR = "my-variable"
-
-# [[kv_namespaces]]
-# binding = "MY_KV_NAMESPACE"
-# id = "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
-
-# [[r2_buckets]]
-# binding = "MY_BUCKET"
-# bucket_name = "my-bucket"
-
-# [[d1_databases]]
-# binding = "DB"
-# database_name = "my-database"
-# database_id = ""
-
-# [ai]
-# binding = "AI"
