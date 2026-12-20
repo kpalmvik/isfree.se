@@ -44,24 +44,16 @@ a {
 }
 
 /*
- * Subpage header: the title on the left and the isfree.se word mark on the
- * right, on the same row, with the intro text spanning both columns below.
+ * Subpage header: the isfree.se word mark in the usual logo spot, top left,
+ * above a slightly smaller page title.
  */
-.page-header {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  column-gap: 1rem;
-  align-items: baseline;
-}
-
 .page-header__title {
-  grid-area: 1 / 1;
   font-size: 2.25rem;
   line-height: 2.75rem;
 }
 
 .page-header__wordmark {
-  grid-area: 1 / 2;
+  display: inline-block;
   color: var(--color-light);
   border-bottom: none;
   font-weight: bold;
@@ -72,10 +64,6 @@ a {
   &:focus-visible {
     color: var(--color-gold);
   }
-}
-
-.page-header__intro {
-  grid-column: 1 / -1;
 }
 
 .instructions,

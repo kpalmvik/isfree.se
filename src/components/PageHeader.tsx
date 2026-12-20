@@ -6,9 +6,8 @@ interface Props {
 }
 
 /*
- * Header for subpages: the page title with the isfree.se word mark to its
- * right. The word mark comes first in the HTML, like a site logo, and the
- * grid places it visually on the right.
+ * Header for subpages: the isfree.se word mark in the usual logo spot, top
+ * left, above the page title.
  */
 const PageHeader = ({ title, children }: Props) => (
   <header className="page-header">
