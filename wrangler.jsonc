@@ -2,7 +2,7 @@
   "$schema": "./node_modules/wrangler/config-schema.json",
   "name": "isfree-se",
   "main": "src/worker.tsx",
-  "compatibility_date": "2025-01-24",
+  "compatibility_date": "2026-11-26",
   "assets": { "directory": "public" },
   // The top-level Worker is production: it serves isfree.se, not workers.dev.
   "workers_dev": false,
