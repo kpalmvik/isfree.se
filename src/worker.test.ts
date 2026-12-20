@@ -94,6 +94,28 @@ describe("isfree.se", () => {
     });
   });
 
+  describe("GET with a trailing slash", () => {
+    const expectRedirect = (res: Response, location: string) => {
+      expect(res.status).toBe(301);
+      expect(res.headers.get("Location")).toBe(location);
+    };
+
+    test("redirects /example/ to /example", async () => {
+      const res = await worker.request("/example/", {}, env);
+      expectRedirect(res, "http://localhost/example");
+    });
+
+    test("redirects /example.se/ to /example.se", async () => {
+      const res = await worker.request("/example.se/", {}, env);
+      expectRedirect(res, "http://localhost/example.se");
+    });
+
+    test("redirects /inspiration/nyord/ to /inspiration/nyord", async () => {
+      const res = await worker.request("/inspiration/nyord/", {}, env);
+      expectRedirect(res, "http://localhost/inspiration/nyord");
+    });
+  });
+
   describe("GET /domain.se with .se suffix", () => {
     const mockIisApi = (
       responseFactory: (url: URL) => Response | undefined,

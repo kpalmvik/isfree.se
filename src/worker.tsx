@@ -1,5 +1,6 @@
 import { Hono } from "hono";
 import { jsxRenderer } from "hono/jsx-renderer";
+import { trimTrailingSlash } from "hono/trailing-slash";
 import Layout, { type Props as LayoutProps } from "./components/Layout";
 import { allMostRecentFirst as allNyordYears } from "./components/nyord-data";
 import pickRandom from "./components/pickRandom";
@@ -28,6 +29,8 @@ const checkDomainStatus = async (domain: string) => {
 };
 
 const app = new Hono();
+
+app.use(trimTrailingSlash());
 
 app.get(
   "/*",
