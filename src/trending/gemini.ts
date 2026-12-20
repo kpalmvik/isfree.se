@@ -63,6 +63,7 @@ Rules for each name:
 - No names of people, companies, brands or products
 - It should make sense and be fun on its own, without the reason
 - Prefer playful new compounds over descriptions of the news
+- Not a term the article itself uses, such as a name it reports or proposes
 
 Avoid sensitive topics: deaths, crime and violence, war and terror,
 accidents and disasters, illness of individuals, sexual content,

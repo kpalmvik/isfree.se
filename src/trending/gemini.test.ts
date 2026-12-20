@@ -119,6 +119,7 @@ describe("generateCandidates", () => {
       "- Trafikverket sålde lok — Snöslungan hyrdes tillbaka. <https://www.dn.se/lok/>",
     );
     expect(prompt).toContain("Avoid sensitive topics");
+    expect(prompt).toContain("Not a term the article itself uses");
   });
 
   // Medium kept the blind-rated quality of the default for about 30% less.
