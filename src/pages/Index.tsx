@@ -4,9 +4,10 @@ import Trending, { type TrendingItem } from "../components/Trending";
 
 interface Props {
   trending?: TrendingItem[];
+  nyord?: { year: string; words: string[] };
 }
 
-const Index = ({ trending = [] }: Props) => (
+const Index = ({ trending = [], nyord }: Props) => (
   <div className="index-page">
     <header data-testid="header">
       <h1 className="title">isfree.se</h1>
@@ -46,9 +47,11 @@ const Index = ({ trending = [] }: Props) => (
         <Trending items={trending} />
       </section>
     )}
-    <section className="index-page__nyord">
-      <Nyord />
-    </section>
+    {nyord && (
+      <section className="index-page__nyord">
+        <Nyord year={nyord.year} words={nyord.words} />
+      </section>
+    )}
     <section className="index-page__mcp">
       <h2 className="example__title">
         Kan min AI-assistent använda isfree.se?

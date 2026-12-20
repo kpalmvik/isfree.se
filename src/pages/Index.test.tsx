@@ -2,6 +2,8 @@ import { render, screen } from "@testing-library/react";
 import { describe, expect, test } from "vitest";
 import Index from "./Index.tsx";
 
+const nyord = { year: "2025", words: ["vibbkodning", "hjärnröta", "ragebait"] };
+
 describe("Index", () => {
   test("renders a heading", () => {
     render(<Index />);
@@ -21,14 +23,22 @@ describe("Index", () => {
   });
 
   test("renders Nyord section", () => {
-    render(<Index />);
+    render(<Index nyord={nyord} />);
 
     const nyordHeading = screen.getByRole("heading", {
       level: 2,
-      name: "Nyord",
+      name: "Nyord 2025",
     });
 
     expect(nyordHeading).toBeInTheDocument();
+  });
+
+  test("renders no Nyord section without nyord words", () => {
+    render(<Index />);
+
+    expect(
+      screen.queryByRole("heading", { name: /Nyord/ }),
+    ).not.toBeInTheDocument();
   });
 
   test("renders the tool, then word ideas, then help", () => {
@@ -40,14 +50,14 @@ describe("Index", () => {
         source: "SVT",
       },
     ];
-    render(<Index trending={trending} />);
+    render(<Index trending={trending} nyord={nyord} />);
 
     const headings = screen
       .getAllByRole("heading", { level: 2 })
       .map((heading) => heading.textContent);
     expect(headings).toEqual([
       "Just nu i nyheterna",
-      "Nyord",
+      "Nyord 2025",
       "Kan min AI-assistent använda isfree.se?",
     ]);
     expect(screen.getByRole("link", { name: "slaskjul.se" })).toBeVisible();

@@ -43,9 +43,20 @@ app.get(
   jsxRenderer((props) => <Layout trunkver={trunkver.version} {...props} />),
 );
 
-app.get("/", (c) =>
-  c.render(<Index trending={pickRandom(trendingItems, 3)} />, {}),
-);
+app.get("/", (c) => {
+  const [latestNyord] = allNyordYears;
+
+  return c.render(
+    <Index
+      trending={pickRandom(trendingItems, 3)}
+      nyord={{
+        year: latestNyord.year,
+        words: pickRandom(latestNyord.words, 3),
+      }}
+    />,
+    {},
+  );
+});
 
 app.get("/inspiration/nyord", (c) =>
   c.render(<InspirationNyord />, {
