@@ -57,6 +57,16 @@ a {
 }
 
 /*
+ * Three groups: the tool (header, search, examples), word ideas (trending,
+ * Nyord), and MCP with the footer. Extra space before the first section of
+ * each later group keeps them apart, while sections within a group stay close.
+ */
+.index-page__example + section,
+.index-page__mcp {
+  margin-top: 3rem;
+}
+
+/*
  * Wide screens: narrow, wide, narrow, in the same order as the HTML.
  * The tool (header, search) is a 30rem centered block, with the examples
  * in a centered 40rem row below it. Word ideas (trending, Nyord) use the
