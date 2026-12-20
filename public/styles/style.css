@@ -62,8 +62,7 @@ a {
  * examples and word ideas (trending, Nyord) use the full width.
  */
 @media (min-width: 64rem) {
-  .content:has(> .index-page),
-  body:has(.index-page) .footer {
+  .content:has(> .index-page) {
     max-width: 60rem;
   }
 
