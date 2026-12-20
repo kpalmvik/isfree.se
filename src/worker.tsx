@@ -51,7 +51,7 @@ app.get("/", (c) => {
       trending={pickRandom(trendingItems, 3)}
       nyord={{
         year: latestNyord.year,
-        words: pickRandom(latestNyord.words, 6),
+        words: pickRandom(latestNyord.words, 9),
       }}
     />,
     {},
