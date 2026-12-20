@@ -4,8 +4,8 @@ import PageHeader from "../components/PageHeader";
 const InspirationNyord = () => (
   <div className="nyord-page">
     <PageHeader title="Nyord">
-      Varje år väljer Isof ut nyord som präglat året. Kanske är något av dem
-      ledigt som .se-domän?
+      Varje år väljer Institutet för språk och folkminnen ut nyord som präglat
+      året. Kanske är något av dem ledigt som .se-domän?
     </PageHeader>
     {allMostRecentFirst.map(({ year, link, words }) => (
       <section
