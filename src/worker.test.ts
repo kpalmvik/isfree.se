@@ -391,6 +391,7 @@ describe("isfree.se", () => {
         body.match(/class="example__list-item trending__item"/g),
       ).toHaveLength(1);
       expect(body).toContain("nyareord.se");
+      expect(body).toContain("27 december 2026");
     });
 
     test("leaves out rejected and blocked words", async () => {

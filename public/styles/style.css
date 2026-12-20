@@ -259,11 +259,11 @@ a {
 
 /*
  * Just nu page: each item is a small block (word, reason, source), so lines
- * within an item sit tighter than the space between items. The list starts
- * as far below the intro as the Nyord page's first heading does.
+ * within an item sit tighter than the space between items. The run's date
+ * heading sits closer to the list than the items do to each other.
  */
-.just-nu-page .trending__list {
-  margin-top: 1.5rem;
+.just-nu-page .example__title {
+  margin-bottom: 0.75rem;
 }
 
 .just-nu-page .trending__item {

@@ -11,7 +11,7 @@ import InspirationNyord from "./pages/InspirationNyord";
 import seFreeLocal from "./seFreeLocal";
 import { isIndexable, sitemapXml } from "./sitemap";
 import { runNewsWords } from "./trending/pipeline";
-import { getPublishedWords } from "./trending-store";
+import { getLatestRun } from "./trending-store";
 import trunkver from "./trunkver.json";
 
 declare module "hono" {
@@ -40,7 +40,7 @@ app.get(
 
 app.get("/", async (c) => {
   const [latestNyord] = allNyordYears;
-  const trending = await getPublishedWords(c.env.DB);
+  const { items: trending } = await getLatestRun(c.env.DB);
 
   return c.render(
     <Index
@@ -61,7 +61,7 @@ app.get("/inspiration/nyord", (c) =>
 );
 
 app.get("/inspiration/just-nu", async (c) =>
-  c.render(<InspirationJustNu items={await getPublishedWords(c.env.DB)} />, {
+  c.render(<InspirationJustNu {...(await getLatestRun(c.env.DB))} />, {
     pageTitlePrefix: "Ord från nyheterna som .se-domäner",
   }),
 );

@@ -1,13 +1,16 @@
 import type { TrendingItem } from "./components/Trending";
 
-// Published, non-blocked words from the latest run that published any.
-// Older runs stay in the table as history.
-export const getPublishedWords = async (
-  db: D1Database,
-): Promise<TrendingItem[]> => {
+export interface LatestRun {
+  runDate?: string;
+  items: TrendingItem[];
+}
+
+// Published, non-blocked words from the latest run that published any, and
+// that run's date. Older runs stay in the table as history.
+export const getLatestRun = async (db: D1Database): Promise<LatestRun> => {
   const { results } = await db
     .prepare(
-      `SELECT word, reason, url, source FROM words
+      `SELECT word, reason, url, source, run_date FROM words
        WHERE status = 'published' AND blocked = 0
          AND run_date = (
            SELECT MAX(run_date) FROM words
@@ -15,9 +18,17 @@ export const getPublishedWords = async (
          )
        ORDER BY word`,
     )
-    .all<TrendingItem>();
+    .all<TrendingItem & { run_date: string }>();
 
-  return results;
+  return {
+    runDate: results[0]?.run_date,
+    items: results.map(({ word, reason, url, source }) => ({
+      word,
+      reason,
+      url,
+      source,
+    })),
+  };
 };
 
 // Every word ever stored, whatever its status, so runs never repeat one.

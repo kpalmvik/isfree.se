@@ -50,6 +50,20 @@ describe("InspirationJustNu", () => {
     );
   });
 
+  test("heads the list with the run's date, written out in Swedish", () => {
+    render(<InspirationJustNu runDate="2026-12-20" items={items} />);
+
+    expect(
+      screen.getByRole("heading", { level: 2, name: "20 december 2026" }),
+    ).toBeInTheDocument();
+  });
+
+  test("has no date heading without a run", () => {
+    render(<InspirationJustNu items={[]} />);
+
+    expect(screen.queryByRole("heading", { level: 2 })).toBeNull();
+  });
+
   test("puts the source on its own line, without a binding word", () => {
     render(<InspirationJustNu items={items} />);
 
