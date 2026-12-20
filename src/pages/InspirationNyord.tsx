@@ -1,14 +1,12 @@
 import { allMostRecentFirst } from "../components/nyord-data";
+import PageHeader from "../components/PageHeader";
 
 const InspirationNyord = () => (
   <div className="nyord-page">
-    <header>
-      <h1 className="title">Nyord</h1>
-      <p className="instructions">
-        Varje år väljer Isof ut nyord som präglat året. Kanske är något av dem
-        ledigt som .se-domän?
-      </p>
-    </header>
+    <PageHeader title="Nyord">
+      Varje år väljer Isof ut nyord som präglat året. Kanske är något av dem
+      ledigt som .se-domän?
+    </PageHeader>
     {allMostRecentFirst.map(({ year, link, words }) => (
       <section
         key={year}

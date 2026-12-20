@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { render, screen, within } from "@testing-library/react";
 import { describe, expect, test } from "vitest";
 import InspirationJustNu from "./InspirationJustNu.tsx";
 
@@ -24,6 +24,16 @@ describe("InspirationJustNu", () => {
     expect(screen.getByRole("heading", { level: 1 }).textContent).toBe(
       "Just nu i nyheterna",
     );
+  });
+
+  test("shows the isfree.se word mark in the header, linking to the start page", () => {
+    render(<InspirationJustNu items={items} />);
+
+    expect(
+      within(screen.getByRole("banner")).getByRole("link", {
+        name: "isfree.se",
+      }),
+    ).toHaveAttribute("href", "/");
   });
 
   test("lists every item with a link to its domain page and its source", () => {

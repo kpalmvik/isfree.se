@@ -9,6 +9,16 @@ describe("InspirationNyord", () => {
     expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("Nyord");
   });
 
+  test("shows the isfree.se word mark in the header, linking to the start page", () => {
+    render(<InspirationNyord />);
+
+    expect(
+      within(screen.getByRole("banner")).getByRole("link", {
+        name: "isfree.se",
+      }),
+    ).toHaveAttribute("href", "/");
+  });
+
   test("renders one heading per year, most recent first", () => {
     render(<InspirationNyord />);
 
