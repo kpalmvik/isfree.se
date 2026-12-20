@@ -17,7 +17,7 @@ export default defineConfig({
     }),
   ],
   test: {
-    include: ["./src/worker.test.ts"],
+    include: ["./src/worker.test.ts", "./src/trending/*.test.ts"],
     setupFiles: ["./src/test/apply-migrations.ts"],
   },
 });
