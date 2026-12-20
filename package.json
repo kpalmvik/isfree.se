@@ -7,7 +7,6 @@
   "scripts": {
     "dev": "wrangler d1 migrations apply isfree-se --local && wrangler dev",
     "deploy": "wrangler deploy --minify",
-    "deploy-staging": "wrangler deploy --env staging --minify",
     "check": "npx biome check",
     "fix": "npx biome check --write",
     "test:react": "vitest -c vitest.react.config.ts --run",

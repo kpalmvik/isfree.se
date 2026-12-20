@@ -15,13 +15,6 @@
       "migrations_dir": "migrations",
     },
   ],
-  "env": {
-    "staging": {
-      "workers_dev": true,
-      // Routes are inherited by environments; keep isfree.se on the top-level Worker.
-      "routes": [],
-    },
-  },
   "observability": {
     "enabled": true,
     "head_sampling_rate": 1,
