@@ -7,6 +7,10 @@ const feed = `<rss><channel>
 <pubDate>Fri, 18 Dec 2026 10:00:00 +0100</pubDate></item>
 <item><title>Regnig jul i söder</title><link>https://www.svt.se/jul/</link>
 <pubDate>Sat, 19 Dec 2026 10:00:00 +0100</pubDate></item>
+<item><title>Polisen jagar rånare</title><link>https://www.dn.se/ran/</link>
+<pubDate>Sat, 19 Dec 2026 11:00:00 +0100</pubDate></item>
+<item><title>Här blir det en vit jul</title><link>https://www.svd.se/a/8PBjww/har-blir-det-en-vit-jul-ovanligt-varmt?utm_medium=rss</link>
+<pubDate>Sat, 19 Dec 2026 12:00:00 +0100</pubDate></item>
 </channel></rss>`;
 
 const interaction = (json: unknown) =>
@@ -48,7 +52,18 @@ const candidates = [
   {
     word: "rånjakt",
     reason: "Polisen jagar rånare.",
+    article_url: "https://www.dn.se/ran/",
+  },
+  {
+    word: "lokånger",
+    reason: "Samma artikel som snöslungsretur.",
     article_url: "https://www.dn.se/lok/",
+  },
+  {
+    word: "vitjulsdröm",
+    reason: "Artikeln användes redan för slaskjul.",
+    article_url:
+      "https://www.svd.se/a/8PBjww/har-blir-det-en-vit-jul-ovanligt-varmt?utm_medium=rss",
   },
 ];
 
@@ -130,18 +145,27 @@ describe("runNewsWords", () => {
     expect(await row("slaskjul")).toMatchObject({ run_date: "2026-12-20" });
   });
 
+  test("does not store a second word for an article, or reuse an earlier run's article", async () => {
+    await run();
+
+    expect(await row("lokånger")).toBeNull();
+    expect(await row("vitjulsdröm")).toBeNull();
+  });
+
   test("returns a summary of the run", async () => {
     const summary = await run();
 
     expect(summary).toEqual({
       runDate: "2026-12-27",
-      headlines: 2,
+      headlines: 4,
       failedFeeds: [],
-      candidates: 6,
+      candidates: 8,
       dropped: [
         { word: "lokbumerang2", why: "invalid word" },
         { word: "slaskjul", why: "already listed" },
         { word: "påhittad", why: "article not in the feeds" },
+        { word: "lokånger", why: "same article" },
+        { word: "vitjulsdröm", why: "article already used" },
       ],
       published: ["snöslungsretur"],
       rejected: [

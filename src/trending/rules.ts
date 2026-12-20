@@ -42,10 +42,13 @@ export const checkCandidates = (
   candidates: Candidate[],
   sentLinks: ReadonlySet<string>,
   existingWords: ReadonlySet<string>,
+  usedArticles: ReadonlySet<string> = new Set(),
 ): { accepted: TrendingItem[]; dropped: Dropped[] } => {
   const accepted: TrendingItem[] = [];
   const dropped: Dropped[] = [];
   const seen = new Set<string>();
+  // One word per article, so the list covers more of the news.
+  const seenArticles = new Set<string>();
 
   for (const { word: rawWord, reason, article_url } of candidates) {
     const word = rawWord.trim().toLowerCase();
@@ -56,8 +59,10 @@ export const checkCandidates = (
       if (!sentLinks.has(article_url) || !source)
         return "article not in the feeds";
       if (existingWords.has(word)) return "already listed";
+      if (usedArticles.has(article_url)) return "article already used";
       if (seen.has(word)) return "duplicate";
       if (!reason.trim()) return "missing reason";
+      if (seenArticles.has(article_url)) return "same article";
       return undefined;
     })();
 
@@ -67,6 +72,7 @@ export const checkCandidates = (
     }
 
     seen.add(word);
+    seenArticles.add(article_url);
     accepted.push({ word, reason: reason.trim(), url: article_url, source });
   }
 

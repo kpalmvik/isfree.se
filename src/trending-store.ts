@@ -29,6 +29,15 @@ export const getAllWords = async (db: D1Database): Promise<Set<string>> => {
   return new Set(results.map(({ word }) => word));
 };
 
+// Every article any stored word came from, so runs never reuse one.
+export const getUsedArticles = async (db: D1Database): Promise<Set<string>> => {
+  const { results } = await db
+    .prepare("SELECT DISTINCT url FROM words")
+    .all<{ url: string }>();
+
+  return new Set(results.map(({ url }) => url));
+};
+
 export interface StoredWord extends TrendingItem {
   status: "published" | "rejected";
   judgeReason: string;

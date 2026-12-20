@@ -110,4 +110,23 @@ describe("checkCandidates", () => {
       { word: "tomreason", why: "missing reason" },
     ]);
   });
+
+  test("keeps one word per article and never reuses an earlier run's article", () => {
+    const { accepted, dropped } = checkCandidates(
+      [
+        candidate("lokbumerang"),
+        candidate("ångerhyra"),
+        candidate("slaskjul", "https://www.svt.se/b/"),
+      ],
+      sentLinks,
+      new Set(),
+      new Set(["https://www.svt.se/b/"]),
+    );
+
+    expect(accepted.map((c) => c.word)).toEqual(["lokbumerang"]);
+    expect(dropped).toEqual([
+      { word: "ångerhyra", why: "same article" },
+      { word: "slaskjul", why: "article already used" },
+    ]);
+  });
 });

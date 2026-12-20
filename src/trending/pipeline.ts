@@ -1,5 +1,10 @@
 import { allMostRecentFirst as allNyordYears } from "../components/nyord-data";
-import { getAllWords, type StoredWord, saveWords } from "../trending-store";
+import {
+  getAllWords,
+  getUsedArticles,
+  type StoredWord,
+  saveWords,
+} from "../trending-store";
 import {
   type GeminiConfig,
   generateCandidates,
@@ -53,6 +58,7 @@ export const runNewsWords = async ({
     candidates,
     new Set(headlines.map(({ link }) => link)),
     existing,
+    await getUsedArticles(db),
   );
 
   const verdicts = accepted.length
