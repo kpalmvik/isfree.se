@@ -15,8 +15,10 @@
       "migrations_dir": "migrations",
     },
   ],
-  // Weekly news words: Monday 05:00 UTC (06:00 in Sweden).
-  "triggers": { "crons": ["0 5 * * 1"] },
+  // News words every two weeks: the 1st and 15th, 05:00 UTC (06:00 in
+  // Sweden). Most feeds only go back a few days, so each run reflects the
+  // news around its own date.
+  "triggers": { "crons": ["0 5 1,15 * *"] },
   "vars": {
     // Gemini through the authenticated isfree-se AI Gateway; the Gemini key
     // is stored in the gateway, the Worker only has CF_AIG_TOKEN (a secret).

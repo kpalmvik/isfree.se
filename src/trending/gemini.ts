@@ -130,7 +130,7 @@ export const generateCandidates = async (
 };
 
 const judgeInstructions = `You review suggested .se domain names for a playful Swedish website section
-that shows words inspired by this week's news, each with a one-line reason.
+that shows words inspired by recent news, each with a one-line reason.
 
 Reject an item if the word or its reason:
 - concerns crime or violence, even without victims

@@ -90,7 +90,7 @@ app.get("/search/domain", (c) => {
   return c.redirect(domain ? `/${encodeURIComponent(domain)}.se` : "/", 301);
 });
 
-// Weekly: generate news words from Swedish RSS and store them in D1.
+// Every two weeks: generate news words from Swedish RSS and store them in D1.
 const scheduled: ExportedHandlerScheduledHandler<Cloudflare.Env> = async (
   controller,
   env,

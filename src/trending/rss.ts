@@ -1,4 +1,4 @@
-// Swedish news feeds the weekly pipeline reads. Their sites must also be
+// Swedish news feeds the news-word pipeline reads. Their sites must also be
 // in the source allowlist in rules.ts.
 export const FEEDS = [
   "https://www.svt.se/rss.xml",
