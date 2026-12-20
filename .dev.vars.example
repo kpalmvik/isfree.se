@@ -1,0 +1,8 @@
+# Copy to .dev.vars for local development (never commit .dev.vars).
+# In production, set the same names as Worker secrets:
+#   npx wrangler secret put <NAME>
+
+# Cloudflare AI Gateway authentication token for the isfree-se gateway
+# (authenticated gateway with the Gemini key stored in it).
+# Permission: AI Gateway Run.
+CF_AIG_TOKEN=
