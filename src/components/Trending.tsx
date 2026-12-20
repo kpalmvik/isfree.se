@@ -35,6 +35,9 @@ const Trending = ({ items }: Props) => {
     <>
       <h2 className="example__title">Just nu i nyheterna</h2>
       <TrendingList items={items} />
+      <p className="example__text trending__more">
+        <a href="/inspiration/just-nu">Fler nyhetsord</a>
+      </p>
     </>
   );
 };

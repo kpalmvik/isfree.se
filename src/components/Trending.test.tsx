@@ -47,6 +47,14 @@ describe("Trending", () => {
     );
   });
 
+  test("links to all words from the news", () => {
+    render(<Trending items={items} />);
+
+    expect(
+      screen.getByRole("link", { name: "Fler nyhetsord" }),
+    ).toHaveAttribute("href", "/inspiration/just-nu");
+  });
+
   test("renders nothing without items", () => {
     const { container } = render(<Trending items={[]} />);
 

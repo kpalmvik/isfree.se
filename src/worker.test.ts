@@ -43,6 +43,7 @@ describe("isfree.se", () => {
       expect(
         body.match(/class="example__list-item trending__item"/g),
       ).toHaveLength(3);
+      expect(body).toContain('href="/inspiration/just-nu"');
     });
 
     test("shows nine words from the latest nyordslista", async () => {
