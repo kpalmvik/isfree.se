@@ -18,6 +18,7 @@ export const callGemini = async <T>(
   model: string,
   input: string,
   schema: object,
+  generationConfig?: { thinking_level: "minimal" | "low" | "medium" | "high" },
 ): Promise<T> => {
   const res = await fetchFn(`${baseUrl}/v1beta/interactions`, {
     method: "POST",
@@ -30,6 +31,7 @@ export const callGemini = async <T>(
       model,
       input,
       response_format: { type: "text", mime_type: "application/json", schema },
+      ...(generationConfig && { generation_config: generationConfig }),
     }),
   });
   if (!res.ok) {
@@ -118,6 +120,9 @@ export const generateCandidates = async (
     model,
     generatorPrompt(today, list),
     generatorSchema,
+    // A blind rating found the default thinking level no better than
+    // medium, which costs about 30% less. Low and below gave flat words.
+    { thinking_level: "medium" },
   );
 
   return words;

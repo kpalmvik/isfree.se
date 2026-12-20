@@ -120,6 +120,23 @@ describe("generateCandidates", () => {
     );
     expect(prompt).toContain("Avoid sensitive topics");
   });
+
+  // Medium kept the blind-rated quality of the default for about 30% less.
+  test("asks the generator to think at medium level", async () => {
+    let generationConfig: unknown;
+
+    await generateCandidates(
+      config((body) => {
+        generationConfig = body.generation_config;
+        return interaction({ words: [] });
+      }),
+      "gemini-helium",
+      [],
+      "2026-12-20",
+    );
+
+    expect(generationConfig).toEqual({ thinking_level: "medium" });
+  });
 });
 
 describe("judgeCandidates", () => {
