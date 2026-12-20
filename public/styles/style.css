@@ -59,7 +59,7 @@ a {
 /*
  * Wide screens: narrow, wide, narrow, in the same order as the HTML.
  * The tool and help sections are narrow centered blocks, while
- * word ideas (trending, Nyord) use the full width.
+ * examples and word ideas (trending, Nyord) use the full width.
  */
 @media (min-width: 64rem) {
   .content:has(> .index-page),
@@ -67,11 +67,13 @@ a {
     max-width: 60rem;
   }
 
-  .index-page > :not(.index-page__trending, .index-page__nyord) {
+  .index-page
+    > :not(.index-page__example, .index-page__trending, .index-page__nyord) {
     max-width: 30rem;
     margin-inline: auto;
   }
 
+  .index-page__example .example__list,
   .index-page .trending__list {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
