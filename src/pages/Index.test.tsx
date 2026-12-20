@@ -32,19 +32,6 @@ describe("Index", () => {
   });
 
   test("renders the tool, then word ideas, then help", () => {
-    render(<Index trending={[]} />);
-
-    const headings = screen
-      .getAllByRole("heading", { level: 2 })
-      .map((heading) => heading.textContent);
-    expect(headings).toEqual([
-      "Nyord",
-      "Andra exempel",
-      "Kan min AI-assistent använda isfree.se?",
-    ]);
-  });
-
-  test("renders trending words right after the search form", () => {
     const trending = [
       {
         word: "slaskjul",
@@ -58,7 +45,12 @@ describe("Index", () => {
     const headings = screen
       .getAllByRole("heading", { level: 2 })
       .map((heading) => heading.textContent);
-    expect(headings[0]).toBe("Just nu i nyheterna");
+    expect(headings).toEqual([
+      "Andra exempel",
+      "Just nu i nyheterna",
+      "Nyord",
+      "Kan min AI-assistent använda isfree.se?",
+    ]);
     expect(screen.getByRole("link", { name: "slaskjul.se" })).toBeVisible();
   });
 

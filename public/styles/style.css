@@ -57,10 +57,9 @@ a {
 }
 
 /*
- * Wide screens: three bands, in the same order as the HTML.
- * 1. The tool (header and search) is a narrow block, centered.
- * 2. Word ideas (trending, Nyord) use the full width.
- * 3. Help (examples, MCP) sits side by side.
+ * Wide screens: narrow, wide, narrow, in the same order as the HTML.
+ * The tool and help sections are narrow centered blocks, while
+ * word ideas (trending, Nyord) use the full width.
  */
 @media (min-width: 64rem) {
   .content:has(> .index-page),
@@ -68,41 +67,9 @@ a {
     max-width: 60rem;
   }
 
-  .index-page {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    grid-template-areas:
-      "header header"
-      "search search"
-      "trending trending"
-      "nyord nyord"
-      "example mcp";
-    column-gap: 3rem;
-  }
-
-  .index-page > header {
-    grid-area: header;
-  }
-  .index-page__search {
-    grid-area: search;
-  }
-  .index-page > header,
-  .index-page__search {
-    justify-self: center;
-    width: 100%;
+  .index-page > :not(.index-page__trending, .index-page__nyord) {
     max-width: 30rem;
-  }
-  .index-page__trending {
-    grid-area: trending;
-  }
-  .index-page__nyord {
-    grid-area: nyord;
-  }
-  .index-page__example {
-    grid-area: example;
-  }
-  .index-page__mcp {
-    grid-area: mcp;
+    margin-inline: auto;
   }
 
   .index-page .trending__list {

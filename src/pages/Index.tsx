@@ -19,14 +19,6 @@ const Index = ({ trending = [] }: Props) => (
     <section className="index-page__search">
       <SearchForm />
     </section>
-    {trending.length > 0 && (
-      <section className="index-page__trending">
-        <Trending items={trending} />
-      </section>
-    )}
-    <section className="index-page__nyord">
-      <Nyord />
-    </section>
     <section className="index-page__example">
       <h2 className="example__title">Andra exempel</h2>
       <ul className="example__list">
@@ -49,6 +41,14 @@ const Index = ({ trending = [] }: Props) => (
           är en ogiltig domän
         </li>
       </ul>
+    </section>
+    {trending.length > 0 && (
+      <section className="index-page__trending">
+        <Trending items={trending} />
+      </section>
+    )}
+    <section className="index-page__nyord">
+      <Nyord />
     </section>
     <section className="index-page__mcp">
       <h2 className="example__title">
