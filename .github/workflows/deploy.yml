@@ -48,6 +48,13 @@ jobs:
           cache: "npm"
       - name: Install dependencies 📦
         run: npm ci
+      # Before deploying, so new code never runs without its schema.
+      # Only migrations not yet recorded in d1_migrations are applied.
+      - name: Apply D1 migrations 🗄️
+        uses: cloudflare/wrangler-action@v4
+        with:
+          apiToken: ${{ secrets.CF_API_TOKEN }}
+          command: d1 migrations apply isfree-se --remote
       - name: Deploy to Cloudflare Workers 🚀
         uses: cloudflare/wrangler-action@v4
         with:

@@ -7,6 +7,12 @@ routes = [
   { pattern = "isfree.se", custom_domain = true }
 ]
 
+[[d1_databases]]
+binding = "DB"
+database_name = "isfree-se"
+database_id = "d302e031-ddda-47f1-950b-5e137d8c8abc"
+migrations_dir = "migrations"
+
 [env.staging]
 workers_dev = true
 # Routes are inherited by environments; keep isfree.se on the top-level Worker.

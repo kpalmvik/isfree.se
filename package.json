@@ -5,7 +5,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "wrangler dev",
+    "dev": "wrangler d1 migrations apply isfree-se --local && wrangler dev",
     "deploy": "wrangler deploy --minify",
     "deploy-staging": "wrangler deploy --env staging --minify",
     "check": "npx biome check",

@@ -1,6 +1,5 @@
 import { env } from "cloudflare:workers";
 import { afterEach, describe, expect, test, vi } from "vitest";
-import trendingItems from "./components/trending-data.ts";
 import worker from "./worker.tsx";
 
 afterEach(() => {
@@ -44,6 +43,14 @@ describe("isfree.se", () => {
         body.match(/class="example__list-item trending__item"/g),
       ).toHaveLength(3);
       expect(body).toContain('href="/inspiration/just-nu"');
+    });
+
+    test("hides the trending section when no words are published", async () => {
+      await env.DB.prepare("DELETE FROM words").run();
+
+      const res = await worker.request("/", {}, env);
+      const body = await res.text();
+      expect(body).not.toContain("Just nu i nyheterna");
     });
 
     test("shows nine words from the latest nyordslista", async () => {
@@ -355,12 +362,33 @@ describe("isfree.se", () => {
       );
     });
 
-    test("lists every trending word", async () => {
+    test("lists every published word from the database", async () => {
+      const published = await env.DB.prepare(
+        "SELECT COUNT(*) AS count FROM words WHERE status = 'published' AND blocked = 0",
+      ).first<{ count: number }>();
+
       const res = await worker.request("/inspiration/just-nu", {}, env);
       const body = await res.text();
+      expect(published?.count).toBeGreaterThan(0);
       expect(
         body.match(/class="example__list-item trending__item"/g),
-      ).toHaveLength(trendingItems.length);
+      ).toHaveLength(published?.count ?? -1);
+    });
+
+    test("leaves out rejected and blocked words", async () => {
+      await env.DB.batch([
+        env.DB.prepare(
+          "INSERT INTO words (word, reason, url, source, run_date, status, judge_reason) VALUES ('avvisadord', 'Avvisad.', 'https://www.dn.se/a/', 'DN', '2026-12-20', 'rejected', 'Concerns crime')",
+        ),
+        env.DB.prepare(
+          "INSERT INTO words (word, reason, url, source, run_date, status, blocked) VALUES ('blockeratord', 'Blockerad.', 'https://www.dn.se/b/', 'DN', '2026-12-20', 'published', 1)",
+        ),
+      ]);
+
+      const res = await worker.request("/inspiration/just-nu", {}, env);
+      const body = await res.text();
+      expect(body).not.toContain("avvisadord");
+      expect(body).not.toContain("blockeratord");
     });
   });
 

@@ -4,13 +4,13 @@ import { trimTrailingSlash } from "hono/trailing-slash";
 import Layout, { type Props as LayoutProps } from "./components/Layout";
 import { allMostRecentFirst as allNyordYears } from "./components/nyord-data";
 import pickRandom from "./components/pickRandom";
-import trendingItems from "./components/trending-data";
 import Domain from "./pages/Domain";
 import Index from "./pages/Index";
 import InspirationJustNu from "./pages/InspirationJustNu";
 import InspirationNyord from "./pages/InspirationNyord";
 import seFreeLocal from "./seFreeLocal";
 import { isIndexable, sitemapXml } from "./sitemap";
+import { getPublishedWords } from "./trending-store";
 import trunkver from "./trunkver.json";
 
 declare module "hono" {
@@ -28,7 +28,7 @@ const checkDomainStatus = async (domain: string) => {
   }
 };
 
-const app = new Hono();
+const app = new Hono<{ Bindings: Cloudflare.Env }>();
 
 app.use(trimTrailingSlash());
 
@@ -37,12 +37,13 @@ app.get(
   jsxRenderer((props) => <Layout trunkver={trunkver.version} {...props} />),
 );
 
-app.get("/", (c) => {
+app.get("/", async (c) => {
   const [latestNyord] = allNyordYears;
+  const trending = await getPublishedWords(c.env.DB);
 
   return c.render(
     <Index
-      trending={pickRandom(trendingItems, 3)}
+      trending={pickRandom(trending, 3)}
       nyord={{
         year: latestNyord.year,
         words: pickRandom(latestNyord.words, 9),
@@ -58,8 +59,8 @@ app.get("/inspiration/nyord", (c) =>
   }),
 );
 
-app.get("/inspiration/just-nu", (c) =>
-  c.render(<InspirationJustNu items={trendingItems} />, {
+app.get("/inspiration/just-nu", async (c) =>
+  c.render(<InspirationJustNu items={await getPublishedWords(c.env.DB)} />, {
     pageTitlePrefix: "Ord från nyheterna som .se-domäner",
   }),
 );
