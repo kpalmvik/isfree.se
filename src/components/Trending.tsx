@@ -12,11 +12,21 @@ interface Props {
   random?: () => number;
 }
 
+interface ListProps extends Props {
+  // "inline" binds the reason to the source with a word (front page);
+  // "own-line" puts just the source name on a line of its own.
+  source?: "inline" | "own-line";
+}
+
 const bindingWords = ["rapporterar", "enligt", "skriver"];
 
 // Shuffled once per render and handed out in turn, so neighbouring items
 // never share a binding word.
-export const TrendingList = ({ items, random = Math.random }: Props) => {
+export const TrendingList = ({
+  items,
+  random = Math.random,
+  source: placement = "inline",
+}: ListProps) => {
   const words = pickRandom(bindingWords, bindingWords.length, random);
 
   return (
@@ -26,13 +36,24 @@ export const TrendingList = ({ items, random = Math.random }: Props) => {
           <a href={`/${word}`} className="url">
             {word}.se
           </a>{" "}
-          <span className="trending__reason">
-            {reason.replace(/\.\s*$/, "")}, {words[index % words.length]}{" "}
-            <a href={url} target="_blank" rel="noopener">
-              {source}
-            </a>
-            .
-          </span>
+          {placement === "own-line" ? (
+            <>
+              <span className="trending__reason">{reason}</span>
+              <span className="trending__source">
+                <a href={url} target="_blank" rel="noopener">
+                  {source}
+                </a>
+              </span>
+            </>
+          ) : (
+            <span className="trending__reason">
+              {reason.replace(/\.\s*$/, "")}, {words[index % words.length]}{" "}
+              <a href={url} target="_blank" rel="noopener">
+                {source}
+              </a>
+              .
+            </span>
+          )}
         </li>
       ))}
     </ul>

@@ -50,6 +50,21 @@ describe("InspirationJustNu", () => {
     );
   });
 
+  test("puts the source on its own line, without a binding word", () => {
+    render(<InspirationJustNu items={items} />);
+
+    const item = screen.getAllByRole("listitem")[1];
+    expect(item).not.toHaveTextContent(/rapporterar|enligt|skriver/);
+    expect(
+      within(item).getByText(
+        "Grått och regnigt i södra Sverige under julveckan.",
+      ),
+    ).toBeInTheDocument();
+    expect(
+      within(item).getByRole("link", { name: "SVT" }).parentElement,
+    ).toHaveClass("trending__source");
+  });
+
   test("links back to the start page", () => {
     render(<InspirationJustNu items={items} />);
 

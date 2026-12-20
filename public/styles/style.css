@@ -252,6 +252,11 @@ a {
   margin-bottom: 0.75rem;
 }
 
+.trending__source {
+  display: block;
+  text-align: right;
+}
+
 .footer {
   max-width: 30rem;
   margin: 0 auto;
