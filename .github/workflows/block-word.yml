@@ -1,0 +1,52 @@
+name: Block word
+
+# Hide a published news word from isfree.se. The row stays in D1 with
+# blocked = 1, so later runs never suggest the word again.
+on:
+  workflow_dispatch:
+    inputs:
+      word:
+        description: "Word to hide, without .se"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  block:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "lts/*"
+          cache: npm
+      - name: Install dependencies 📦
+        run: npm ci --no-fund
+      # The input arrives through env, never inside the script, and must pass
+      # the pipeline's own word rule before it reaches any SQL.
+      - name: Check the word 🔍
+        id: check
+        env:
+          WORD: ${{ inputs.word }}
+        run: |
+          sql=$(node --input-type=module -e '
+            import { blockWordSql } from "./src/trending/block.ts";
+            console.log(blockWordSql(process.env.WORD));
+          ')
+          echo "sql=$sql" >> "$GITHUB_OUTPUT"
+      - name: Block it in D1 🚫
+        env:
+          # A token with only Account › D1 › Edit.
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CF_D1_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ca7afc4f93bd5bb8a09011172d4394f1
+          SQL: ${{ steps.check.outputs.sql }}
+          WORD: ${{ inputs.word }}
+        run: |
+          changes=$(npx wrangler d1 execute isfree-se --remote --json --command "$SQL" | jq '.[0].meta.changes')
+          if [ "$changes" != "1" ]; then
+            echo "::error::No stored word matches \"$WORD\". Check the spelling on isfree.se/inspiration/just-nu."
+            exit 1
+          fi
+          echo "Blocked **$WORD**. It is gone from isfree.se now." >> "$GITHUB_STEP_SUMMARY"
