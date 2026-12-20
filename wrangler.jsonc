@@ -15,6 +15,15 @@
       "migrations_dir": "migrations",
     },
   ],
+  // Weekly news words: Monday 05:00 UTC (06:00 in Sweden).
+  "triggers": { "crons": ["0 5 * * 1"] },
+  "vars": {
+    // Gemini through the authenticated isfree-se AI Gateway; the Gemini key
+    // is stored in the gateway, the Worker only has CF_AIG_TOKEN (a secret).
+    "AI_GATEWAY_URL": "https://gateway.ai.cloudflare.com/v1/ca7afc4f93bd5bb8a09011172d4394f1/isfree-se/google-ai-studio",
+    "GENERATOR_MODEL": "gemini-helium",
+    "JUDGE_MODEL": "gemini-3.1-flash-lite",
+  },
   "observability": {
     "enabled": true,
     "head_sampling_rate": 1,

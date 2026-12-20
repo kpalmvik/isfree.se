@@ -10,6 +10,7 @@ import InspirationJustNu from "./pages/InspirationJustNu";
 import InspirationNyord from "./pages/InspirationNyord";
 import seFreeLocal from "./seFreeLocal";
 import { isIndexable, sitemapXml } from "./sitemap";
+import { runNewsWords } from "./trending/pipeline";
 import { getPublishedWords } from "./trending-store";
 import trunkver from "./trunkver.json";
 
@@ -28,7 +29,7 @@ const checkDomainStatus = async (domain: string) => {
   }
 };
 
-const app = new Hono<{ Bindings: Cloudflare.Env }>();
+export const app = new Hono<{ Bindings: Cloudflare.Env }>();
 
 app.use(trimTrailingSlash());
 
@@ -89,4 +90,23 @@ app.get("/search/domain", (c) => {
   return c.redirect(domain ? `/${encodeURIComponent(domain)}.se` : "/", 301);
 });
 
-export default app;
+// Weekly: generate news words from Swedish RSS and store them in D1.
+const scheduled: ExportedHandlerScheduledHandler<Cloudflare.Env> = async (
+  controller,
+  env,
+) => {
+  const summary = await runNewsWords({
+    db: env.DB,
+    fetch,
+    gemini: { baseUrl: env.AI_GATEWAY_URL, token: env.CF_AIG_TOKEN, fetch },
+    generatorModel: env.GENERATOR_MODEL,
+    judgeModel: env.JUDGE_MODEL,
+    now: new Date(controller.scheduledTime),
+  });
+  console.log(JSON.stringify({ event: "news-words", ...summary }));
+};
+
+export default {
+  fetch: app.fetch,
+  scheduled,
+} satisfies ExportedHandler<Cloudflare.Env>;

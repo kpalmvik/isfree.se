@@ -1,6 +1,11 @@
+import {
+  createExecutionContext,
+  createScheduledController,
+  waitOnExecutionContext,
+} from "cloudflare:test";
 import { env } from "cloudflare:workers";
 import { afterEach, describe, expect, test, vi } from "vitest";
-import worker from "./worker.tsx";
+import handler, { app as worker } from "./worker.tsx";
 
 afterEach(() => {
   vi.restoreAllMocks();
@@ -375,6 +380,19 @@ describe("isfree.se", () => {
       ).toHaveLength(published?.count ?? -1);
     });
 
+    test("lists only the latest run's words", async () => {
+      await env.DB.prepare(
+        "INSERT INTO words (word, reason, url, source, run_date, status) VALUES ('nyareord', 'Från veckans körning.', 'https://www.dn.se/n/', 'DN', '2026-12-27', 'published')",
+      ).run();
+
+      const res = await worker.request("/inspiration/just-nu", {}, env);
+      const body = await res.text();
+      expect(
+        body.match(/class="example__list-item trending__item"/g),
+      ).toHaveLength(1);
+      expect(body).toContain("nyareord.se");
+    });
+
     test("leaves out rejected and blocked words", async () => {
       await env.DB.batch([
         env.DB.prepare(
@@ -410,6 +428,59 @@ describe("isfree.se", () => {
       const res = await worker.request("/inspiration/nyord", {}, env);
       const body = await res.text();
       expect(body).toContain('<meta name="robots" content="index, follow"/>');
+    });
+  });
+
+  describe("scheduled", () => {
+    test("runs the news words pipeline and stores the result", async () => {
+      vi.spyOn(globalThis, "fetch").mockImplementation(async (input, init) => {
+        const url = String(input);
+        if (!url.includes("/interactions")) {
+          return new Response(
+            `<rss><item><title>Regnig jul</title><link>https://www.svt.se/jul/</link></item></rss>`,
+          );
+        }
+        const { model } = JSON.parse(String(init?.body));
+        const json =
+          model === env.GENERATOR_MODEL
+            ? {
+                words: [
+                  {
+                    word: "regnjul",
+                    reason: "Grått och regnigt i söder.",
+                    article_url: "https://www.svt.se/jul/",
+                  },
+                ],
+              }
+            : {
+                verdicts: [{ word: "regnjul", approve: true, why: "Weather" }],
+              };
+        return Response.json({
+          steps: [
+            {
+              type: "model_output",
+              content: [{ type: "text", text: JSON.stringify(json) }],
+            },
+          ],
+        });
+      });
+
+      const controller = createScheduledController({
+        scheduledTime: new Date("2026-12-28T05:00:00Z"),
+        cron: "0 5 * * 1",
+      });
+      const ctx = createExecutionContext();
+      await handler.scheduled(controller, env, ctx);
+      await waitOnExecutionContext(ctx);
+
+      const row = await env.DB.prepare(
+        "SELECT status, run_date, source FROM words WHERE word = 'regnjul'",
+      ).first();
+      expect(row).toEqual({
+        status: "published",
+        run_date: "2026-12-28",
+        source: "SVT",
+      });
     });
   });
 });
