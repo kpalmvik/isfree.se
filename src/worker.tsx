@@ -9,6 +9,7 @@ import Index from "./pages/Index";
 import InspirationJustNu from "./pages/InspirationJustNu";
 import InspirationNyord from "./pages/InspirationNyord";
 import seFreeLocal from "./seFreeLocal";
+import { isIndexable, sitemapXml } from "./sitemap";
 import trunkver from "./trunkver.json";
 
 declare module "hono" {
@@ -25,17 +26,6 @@ const checkDomainStatus = async (domain: string) => {
     return "NOT_VALID";
   }
 };
-
-const nyordDomains = () =>
-  allNyordYears.flatMap(({ words }) => words).map((word) => `${word}.se`);
-
-const indexableDomain = [
-  "example.se",
-  "isfree.se",
-  "ledig-doman.se",
-  "🦄.se",
-  ...nyordDomains(),
-];
 
 const app = new Hono();
 
@@ -71,22 +61,9 @@ app.get("/inspiration/just-nu", (c) =>
   }),
 );
 
-app.get("/sitemap.xml", (c) => {
-  const baseUrl = "https://isfree.se";
-
-  const urls = [
-    `${baseUrl}/`,
-    `${baseUrl}/inspiration/nyord`,
-    `${baseUrl}/inspiration/just-nu`,
-    ...indexableDomain.map(
-      (domain) => `${baseUrl}/${encodeURIComponent(domain)}`,
-    ),
-  ];
-
-  const sitemap = `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls.map((url) => `<url><loc>${url}</loc></url>`).join("")}</urlset>`;
-
-  return c.body(sitemap, { headers: { "Content-Type": "application/xml" } });
-});
+app.get("/sitemap.xml", (c) =>
+  c.body(sitemapXml(), { headers: { "Content-Type": "application/xml" } }),
+);
 
 app.get("/:domain{([^/]+[.]se)$}", async (c) => {
   const domain = c.req.param("domain");
@@ -94,7 +71,7 @@ app.get("/:domain{([^/]+[.]se)$}", async (c) => {
 
   return c.render(<Domain domain={domain} status={status} />, {
     pageTitlePrefix: `Är ${domain} ledig?`,
-    noindex: !indexableDomain.includes(domain),
+    noindex: !isIndexable(domain),
   });
 });
 
