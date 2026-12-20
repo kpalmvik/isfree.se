@@ -1,5 +1,6 @@
 import { env } from "cloudflare:workers";
 import { afterEach, describe, expect, test, vi } from "vitest";
+import trendingItems from "./components/trending-data.ts";
 import worker from "./worker.tsx";
 
 afterEach(() => {
@@ -306,6 +307,37 @@ describe("isfree.se", () => {
       const res = await worker.request("/sitemap.xml", {}, env);
       const body = await res.text();
       expect(body).toContain("<loc>https://isfree.se/inspiration/nyord</loc>");
+    });
+
+    test("contains the just nu page in the sitemap", async () => {
+      const res = await worker.request("/sitemap.xml", {}, env);
+      const body = await res.text();
+      expect(body).toContain(
+        "<loc>https://isfree.se/inspiration/just-nu</loc>",
+      );
+    });
+  });
+
+  describe("GET /inspiration/just-nu", () => {
+    test("returns 200", async () => {
+      const res = await worker.request("/inspiration/just-nu", {}, env);
+      expect(res.status).toBe(200);
+    });
+
+    test("has a title", async () => {
+      const res = await worker.request("/inspiration/just-nu", {}, env);
+      const body = await res.text();
+      expect(body).toContain(
+        "<title>Ord från nyheterna som .se-domäner | isfree.se</title>",
+      );
+    });
+
+    test("lists every trending word", async () => {
+      const res = await worker.request("/inspiration/just-nu", {}, env);
+      const body = await res.text();
+      expect(
+        body.match(/class="example__list-item trending__item"/g),
+      ).toHaveLength(trendingItems.length);
     });
   });
 
