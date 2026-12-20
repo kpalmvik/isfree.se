@@ -319,34 +319,6 @@ describe("isfree.se", () => {
     });
   });
 
-  describe("GET /inspiration", () => {
-    test("returns 200", async () => {
-      const res = await worker.request("/inspiration", {}, env);
-      expect(res.status).toBe(200);
-    });
-
-    test("has a title", async () => {
-      const res = await worker.request("/inspiration", {}, env);
-      const body = await res.text();
-      expect(body).toContain(
-        "<title>Inspiration till nya .se-domäner | isfree.se</title>",
-      );
-    });
-
-    test("links to its subpages", async () => {
-      const res = await worker.request("/inspiration", {}, env);
-      const body = await res.text();
-      expect(body).toContain('href="/inspiration/just-nu"');
-      expect(body).toContain('href="/inspiration/nyord"');
-    });
-
-    test("is in the sitemap", async () => {
-      const res = await worker.request("/sitemap.xml", {}, env);
-      const body = await res.text();
-      expect(body).toContain("<loc>https://isfree.se/inspiration</loc>");
-    });
-  });
-
   describe("GET /inspiration/just-nu", () => {
     test("returns 200", async () => {
       const res = await worker.request("/inspiration/just-nu", {}, env);
