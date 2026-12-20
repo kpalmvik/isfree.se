@@ -16,6 +16,12 @@ workers_dev = true
 enabled = true
 head_sampling_rate = 1
 
+[observability.traces]
+enabled = true
+
+[observability.issues]
+enabled = true
+
 # compatibility_flags = [ "nodejs_compat" ]
 
 # [vars]
