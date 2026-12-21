@@ -55,6 +55,11 @@
   }
 }
 
+/* Light text on blue: ask for dark scrollbars and browser UI to match */
+:root {
+  color-scheme: dark;
+}
+
 /* The body background also paints the canvas, overscroll included */
 body {
   background: var(--color-sky);
@@ -89,8 +94,19 @@ a {
   white-space: nowrap;
 }
 
+/* Even line lengths in headings, no lone last word in paragraphs */
+h1,
+h2 {
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+/* 2.5rem on phones, growing to 3rem from about 670px wide */
 .title {
-  font-size: 3rem;
+  font-size: clamp(2.5rem, 1.75rem + 3vw, 3rem);
   line-height: 1.15;
 }
 
