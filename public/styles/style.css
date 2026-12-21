@@ -1,7 +1,4 @@
-/*
- * Reset: only what this site relies on. It sits in a layer, so every
- * unlayered rule below wins over it regardless of specificity.
- */
+/* Only what this site relies on; unlayered rules below always win */
 @layer reset {
   *,
   ::before,
@@ -63,7 +60,6 @@
   }
 }
 
-/* Light text on blue: ask for dark scrollbars and browser UI to match */
 :root {
   color-scheme: dark;
 }
@@ -80,7 +76,6 @@ body {
   margin-inline: auto;
 }
 
-/* One focus ring for every focusable element, visible on blue and gold */
 :focus-visible {
   outline: 3px solid var(--color-light);
   outline-offset: 2px;
@@ -92,7 +87,6 @@ a {
   text-underline-offset: 0.25em;
 }
 
-/* Hidden on screen, still read by screen readers */
 .sr-only {
   position: absolute;
   width: 1px;
@@ -102,7 +96,6 @@ a {
   white-space: nowrap;
 }
 
-/* Even line lengths in headings, no lone last word in paragraphs */
 h1,
 h2 {
   text-wrap: balance;
@@ -117,10 +110,6 @@ p {
   line-height: 1.15;
 }
 
-/*
- * Subpage header: the isfree.se word mark in the usual logo spot, top left,
- * above a slightly smaller page title.
- */
 .page-header__title {
   font-size: var(--text-2xl);
   line-height: 1.2;
@@ -260,7 +249,6 @@ p {
   padding: 1.5rem;
 }
 
-/* A titled block of text: page sections, the usage help and the footer */
 .section__title {
   font-weight: bold;
   font-size: var(--text-lg);
@@ -271,12 +259,10 @@ p {
   margin-bottom: 1rem;
 }
 
-/* A "Fler …" link after a section's list */
 .section__more {
   text-align: end;
 }
 
-/* A list of .se domains, one per line */
 .domain-list {
   list-style: none;
 }
