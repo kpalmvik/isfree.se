@@ -19,7 +19,7 @@
     font: inherit;
   }
 
-  /* Two families stop browsers from shrinking monospace text */
+  /* Listed twice, or browsers shrink monospace text */
   code {
     font-family: monospace, monospace;
   }
@@ -27,26 +27,23 @@
 
 :root {
   --color-sky: #1763a6;
-  /* Lightest blue that still meets WCAG AA (4.5:1) on --color-sky */
+  /* 4.73:1 on --color-sky, WCAG AA */
   --color-sky-light: #cfe3f5;
   --color-light: #f2f2f2;
   --color-gold: #f2cc00;
-  /* Placeholder on --color-light: AA (4.89:1), but grayer than typed text */
+  /* Placeholder, 4.89:1 on --color-light */
   --color-slate: #5c6b7a;
 
-  /* Type scale. Body text is 1rem, inherited from html. */
+  /* Body text is 1rem */
   --text-sm: 0.8rem;
   --text-lg: 1.2rem;
   --text-xl: 1.3rem;
   --text-2xl: 2.25rem;
-  /* 2.5rem on phones, growing to 3rem from about 670px wide */
+  /* 2.5rem on phones, 3rem from about 670px */
   --text-3xl: clamp(2.5rem, 1.75rem + 3vw, 3rem);
 }
 
-/*
- * Crossfade between pages on same-origin navigation. Both pages must opt in,
- * which they do by sharing this stylesheet. Left out for reduced motion.
- */
+/* Crossfade between pages. Every page opts in by loading this file. */
 @media (prefers-reduced-motion: no-preference) {
   @view-transition {
     navigation: auto;
@@ -57,7 +54,7 @@
   color-scheme: dark;
 }
 
-/* The body background also paints the canvas, overscroll included */
+/* Fills the whole viewport, overscroll too */
 body {
   background: var(--color-sky);
   color: var(--color-light);
@@ -132,22 +129,13 @@ p {
   padding: 2rem 0 1rem;
 }
 
-/*
- * Three groups: the tool (header, search, examples), word ideas (trending,
- * Nyord), and MCP with the footer. Extra space before the first section of
- * each later group keeps them apart, while sections within a group stay close.
- */
+/* Space between search, word ideas, and MCP with footer */
 .index-page__example + section,
 .index-page__mcp {
   margin-top: 3rem;
 }
 
-/*
- * Wide screens: narrow, wide, narrow, in the same order as the HTML.
- * The tool (header, search) is a 30rem centered block, with the examples
- * in a centered 40rem row below it. Word ideas (trending, Nyord) use the
- * full width, and the MCP section and footer share a 40rem centered block.
- */
+/* On wide screens, word lists use the full width and the rest stays centered */
 @media (width >= 64rem) {
   .content:has(> .index-page) {
     max-width: 60rem;
@@ -285,11 +273,7 @@ p {
   text-align: end;
 }
 
-/*
- * Just nu page: each item is a small block (word, reason, source), so lines
- * within an item sit tighter than the space between items. The run's date
- * heading sits closer to the list than the items do to each other.
- */
+/* Keep each item together and the date close to the list */
 .just-nu-page .section__title {
   margin-bottom: 0.75rem;
 }
@@ -334,10 +318,7 @@ p {
   color: var(--color-gold);
 }
 
-/*
- * Long domains break anywhere rather than overflow. No hyphens: an
- * inserted one would read as part of the domain name.
- */
+/* No hyphens, they look like part of the domain */
 .url,
 .url-nolink {
   overflow-wrap: anywhere;
