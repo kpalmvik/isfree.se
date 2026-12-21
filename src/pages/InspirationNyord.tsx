@@ -14,19 +14,19 @@ const InspirationNyord = () => (
         aria-labelledby={`nyord-${year}-title`}
         className="nyord-page__year"
       >
-        <h2 id={`nyord-${year}-title`} className="example__title">
+        <h2 id={`nyord-${year}-title`} className="section__title">
           Nyord {year}
         </h2>
-        <p className="example__text">
+        <p className="section__text">
           Kolla om något av orden från{" "}
           <a href={link} target="_blank" rel="noopener">
             nyordslistan&nbsp;{year}
           </a>{" "}
           är lediga som domännamn.
         </p>
-        <ul className="example__list example__list--columns">
+        <ul className="domain-list domain-list--columns domain-list--bulleted">
           {words.map((word) => (
-            <li className="example__list-item" key={word}>
+            <li className="domain-list__item" key={word}>
               <a href={`/${word}`} className="url">
                 {word}.se
               </a>
@@ -35,7 +35,7 @@ const InspirationNyord = () => (
         </ul>
       </section>
     ))}
-    <p className="nyord-page__back">
+    <p className="back-link">
       <a href="/">Sök efter en annan domän på isfree.se</a>
     </p>
   </div>

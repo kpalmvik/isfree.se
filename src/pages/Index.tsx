@@ -21,20 +21,20 @@ const Index = ({ trending = [], nyord }: Props) => (
       <SearchForm />
     </section>
     <section className="index-page__example">
-      <ul className="example__list">
-        <li className="example__list-item">
+      <ul className="domain-list">
+        <li className="domain-list__item">
           <a href="/isfree" className="url">
             isfree.se
           </a>{" "}
           är upptagen
         </li>
-        <li className="example__list-item">
+        <li className="domain-list__item">
           <a href="/ledig-doman" className="url">
             ledig-doman.se
           </a>{" "}
           är förmodligen ledig
         </li>
-        <li className="example__list-item">
+        <li className="domain-list__item">
           <a href="/🦄" className="url">
             🦄.se
           </a>{" "}
@@ -53,11 +53,11 @@ const Index = ({ trending = [], nyord }: Props) => (
       </section>
     )}
     <section className="index-page__mcp">
-      <h2 className="example__title">
+      <h2 className="section__title">
         Kan min AI-assistent använda isfree.se?
       </h2>
-      <p className="example__text">Kul att du frågar!</p>
-      <p className="example__text">
+      <p className="section__text">Kul att du frågar!</p>
+      <p className="section__text">
         Titta på{" "}
         <a href="https://mcp-server.isfree.se">
           isfree.se Model Context Protocol (MCP) server

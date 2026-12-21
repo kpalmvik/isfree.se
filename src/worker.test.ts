@@ -49,9 +49,7 @@ describe("isfree.se", () => {
       const res = await worker.request("/", {}, env);
       const body = await res.text();
       expect(body).toContain("Just nu i nyheterna");
-      expect(
-        body.match(/class="example__list-item trending__item"/g),
-      ).toHaveLength(3);
+      expect(body.match(/class="[^"]*\btrending__item\b/g)).toHaveLength(3);
       expect(body).toContain('href="/inspiration/just-nu"');
     });
 
@@ -67,9 +65,7 @@ describe("isfree.se", () => {
       const res = await worker.request("/", {}, env);
       const body = await res.text();
       expect(body).toContain("Nyord 2025");
-      expect(
-        body.match(/class="example__list-item nyord__item"/g),
-      ).toHaveLength(9);
+      expect(body.match(/class="[^"]*\bnyord__item\b/g)).toHaveLength(9);
       expect(body).toContain('href="/inspiration/nyord"');
     });
   });
@@ -380,9 +376,9 @@ describe("isfree.se", () => {
       const res = await worker.request("/inspiration/just-nu", {}, env);
       const body = await res.text();
       expect(published?.count).toBeGreaterThan(0);
-      expect(
-        body.match(/class="example__list-item trending__item"/g),
-      ).toHaveLength(published?.count ?? -1);
+      expect(body.match(/class="[^"]*\btrending__item\b/g)).toHaveLength(
+        published?.count ?? -1,
+      );
     });
 
     test("lists only the latest run's words", async () => {
@@ -392,9 +388,7 @@ describe("isfree.se", () => {
 
       const res = await worker.request("/inspiration/just-nu", {}, env);
       const body = await res.text();
-      expect(
-        body.match(/class="example__list-item trending__item"/g),
-      ).toHaveLength(1);
+      expect(body.match(/class="[^"]*\btrending__item\b/g)).toHaveLength(1);
       expect(body).toContain("nyareord.se");
       expect(body).toContain("27 december 2026");
     });

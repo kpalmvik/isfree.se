@@ -46,7 +46,7 @@ const Layout: FC = ({
     <body>
       <div className="content">{children}</div>
       <footer className="footer">
-        <h2 className="footer__title">Om isfree.se</h2>
+        <h2 className="section__title">Om isfree.se</h2>
         <p className="footer__text">
           Tjänsten utvecklas, uppdateras och sköts av{" "}
           <a href="https://kristofer.palmvik.se">Kristofer Palmvik</a> bara för

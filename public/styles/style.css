@@ -177,7 +177,7 @@ p {
     margin-inline: auto;
   }
 
-  .index-page__example .example__list {
+  .index-page__example .domain-list {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
@@ -253,40 +253,41 @@ p {
   padding: 1.5rem;
 }
 
-.example__title,
-.footer__title,
-.usage__title {
+/* A titled block of text: page sections, the usage help and the footer */
+.section__title {
   font-weight: bold;
   font-size: 1.2rem;
   margin-top: 1.5rem;
 }
 
-.example__text {
+.section__text {
   margin-bottom: 1rem;
 }
 
-.example__list {
-  font-size: 1rem;
+/* A "Fler …" link after a section's list */
+.section__more {
+  text-align: end;
+}
+
+/* A list of .se domains, one per line */
+.domain-list {
+  list-style: none;
+}
+
+.domain-list--bulleted {
   padding-inline-start: 1.5rem;
   list-style: circle;
 }
 
-.example__list--columns {
+.domain-list--columns {
   @media (width >= 32rem) {
     columns: 2;
   }
 }
 
-.example__list-item {
+.domain-list__item {
   line-height: 1.8;
   margin-bottom: 0.1rem;
-}
-
-.index-page__example .example__list,
-.trending__list,
-.nyord__list {
-  list-style: none;
-  padding-inline-start: 0;
 }
 
 .trending__item {
@@ -303,7 +304,7 @@ p {
  * within an item sit tighter than the space between items. The run's date
  * heading sits closer to the list than the items do to each other.
  */
-.just-nu-page .example__title {
+.just-nu-page .section__title {
   margin-bottom: 0.75rem;
 }
 
@@ -361,12 +362,6 @@ p {
   font-size: 0.8rem;
 }
 
-.trending__more,
-.nyord__more {
-  text-align: end;
-}
-
-.nyord-page__back,
-.just-nu-page__back {
+.back-link {
   margin-top: 2rem;
 }

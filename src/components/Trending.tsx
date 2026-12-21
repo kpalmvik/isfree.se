@@ -30,9 +30,9 @@ export const TrendingList = ({
   const words = pickRandom(bindingWords, bindingWords.length, random);
 
   return (
-    <ul className="example__list trending__list">
+    <ul className="domain-list trending__list">
       {items.map(({ word, reason, url, source }, index) => (
-        <li className="example__list-item trending__item" key={word}>
+        <li className="domain-list__item trending__item" key={word}>
           <a href={`/${word}`} className="url">
             {word}.se
           </a>{" "}
@@ -65,9 +65,9 @@ const Trending = ({ items, random }: Props) => {
 
   return (
     <>
-      <h2 className="example__title">Just nu i nyheterna</h2>
+      <h2 className="section__title">Just nu i nyheterna</h2>
       <TrendingList items={items} random={random} />
-      <p className="example__text trending__more">
+      <p className="section__text section__more">
         <a href="/inspiration/just-nu">Fler nyhetsord</a>
       </p>
     </>
