@@ -18,6 +18,11 @@ describe("isfree.se", () => {
       expect(res.status).toBe(200);
     });
 
+    test("can be cached for an hour", async () => {
+      const res = await worker.request("/", {}, env);
+      expect(res.headers.get("Cache-Control")).toBe("public, max-age=3600");
+    });
+
     test("has a title", async () => {
       const res = await worker.request("/", {}, env);
       const body = await res.text();

@@ -42,6 +42,9 @@ app.get("/", async (c) => {
   const [latestNyord] = allNyordYears;
   const { items: trending } = await getLatestRun(c.env.DB);
 
+  // The random picks below stay the same for everyone while it is cached.
+  c.header("Cache-Control", "public, max-age=3600");
+
   return c.render(
     <Index
       trending={pickRandom(trending, 3)}
