@@ -29,10 +29,6 @@
     color: inherit;
   }
 
-  a {
-    text-decoration: none;
-  }
-
   /* Two families stop browsers from shrinking monospace text */
   code {
     font-family: monospace, monospace;
@@ -48,6 +44,7 @@
   /* Placeholder on --color-light: AA (4.89:1), but grayer than typed text */
   --color-slate: #5c6b7a;
 }
+
 /*
  * Crossfade between pages on same-origin navigation. Both pages must opt in,
  * which they do by sharing this stylesheet. Left out for reduced motion.
@@ -58,20 +55,16 @@
   }
 }
 
-:root,
-body {
-  min-height: 100dvh;
-  color: var(--color-light);
-}
-
+/* The body background also paints the canvas, overscroll included */
 body {
   background: var(--color-sky);
+  color: var(--color-light);
   padding: 1rem 2rem;
 }
 
 .content {
   max-width: 30rem;
-  margin: 0 auto;
+  margin-inline: auto;
 }
 
 /* One focus ring for every focusable element, visible on blue and gold */
@@ -82,18 +75,18 @@ body {
 
 a {
   color: var(--color-gold);
-  border-bottom: 2px solid var(--color-gold);
+  text-decoration: underline 2px;
+  text-underline-offset: 0.25em;
 }
 
-.pre-title {
-  /** Visually hidden **/
-  clip: rect(0 0 0 0);
-  clip-path: inset(50%);
+/* Hidden on screen, still read by screen readers */
+.sr-only {
+  position: absolute;
+  width: 1px;
   height: 1px;
   overflow: hidden;
-  position: absolute;
+  clip-path: inset(50%);
   white-space: nowrap;
-  width: 1px;
 }
 
 .title {
@@ -113,7 +106,6 @@ a {
 .page-header__wordmark {
   display: inline-block;
   color: var(--color-light);
-  border-bottom: none;
   font-weight: bold;
   font-size: 1.2rem;
   text-decoration: none;
@@ -129,11 +121,9 @@ a {
   font-size: 1.3rem;
   line-height: 1.45;
   font-weight: normal;
-  margin: 0;
 }
 
 .index-page__search {
-  margin: 0;
   padding: 2rem 0 1rem;
 }
 
@@ -153,7 +143,7 @@ a {
  * in a centered 40rem row below it. Word ideas (trending, Nyord) use the
  * full width, and the MCP section and footer share a 40rem centered block.
  */
-@media (min-width: 64rem) {
+@media (width >= 64rem) {
   .content:has(> .index-page) {
     max-width: 60rem;
   }
@@ -192,16 +182,13 @@ a {
 
 .search-form {
   display: flex;
-  flex-direction: row;
   gap: 0.5rem;
   align-items: center;
-  justify-content: flex-start;
 }
 
 .search-form__label {
   font-size: 1.2rem;
   display: flex;
-  flex-direction: row;
   gap: 0.3rem;
   align-items: center;
   width: 100%;
@@ -209,27 +196,13 @@ a {
 
 .search-form__prefix {
   display: none;
-}
 
-@media (min-width: 500px) {
-  .search-form__prefix {
+  @media (width >= 32rem) {
     display: block;
   }
 }
 
-.sr-only {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  margin: -1px;
-  padding: 0;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  border: 0;
-}
-
 .search-form__input {
-  position: relative;
   font-size: 1.2rem;
   padding: 0.2rem 0.3rem;
   border: 2px solid var(--color-gold);
@@ -261,7 +234,6 @@ a {
   display: flex;
   flex-direction: column;
   gap: 1rem;
-  margin: 0;
   padding: 1.5rem;
 }
 
@@ -279,13 +251,12 @@ a {
 
 .example__list {
   font-size: 1rem;
-  margin: 0;
-  padding-left: 1.5rem;
+  padding-inline-start: 1.5rem;
   list-style: circle;
 }
 
-@media (min-width: 500px) {
-  .example__list--columns {
+.example__list--columns {
+  @media (width >= 32rem) {
     columns: 2;
   }
 }
@@ -299,7 +270,7 @@ a {
 .trending__list,
 .nyord__list {
   list-style: none;
-  padding-left: 0;
+  padding-inline-start: 0;
 }
 
 .trending__item {
@@ -308,7 +279,7 @@ a {
 
 .trending__source {
   display: block;
-  text-align: right;
+  text-align: end;
 }
 
 /*
@@ -327,7 +298,7 @@ a {
 
 .footer {
   max-width: 30rem;
-  margin: 0 auto;
+  margin-inline: auto;
 }
 
 .footer__details {
@@ -335,59 +306,38 @@ a {
   display: flex;
   flex-direction: column;
   gap: 0.5rem 1.5rem;
-  margin: 0;
   padding: 1.5rem;
   justify-content: center;
   align-items: center;
   color: var(--color-sky-light);
   font-size: 0.7rem;
 
-  a {
-    color: currentColor;
-    border-bottom-color: currentColor;
-    border-bottom-width: 1px;
-  }
-}
-
-@media (min-width: 500px) {
-  .footer__details {
+  @media (width >= 32rem) {
     flex-direction: row;
+  }
+
+  a {
+    color: inherit;
+    text-decoration-thickness: 1px;
   }
 }
 
 .footer__version {
   text-align: center;
-
-  a {
-    color: currentColor;
-    border-bottom-color: currentColor;
-    border-bottom-width: 1px;
-  }
 }
 
-.url {
-  border-bottom: 2px solid var(--color-gold);
-}
-
-.url-nobreak {
-  color: var(--color-gold);
-}
-
-.url,
+.url-nobreak,
 .url-nolink {
   color: var(--color-gold);
+}
 
-  /* https://css-tricks.com/snippets/css/prevent-long-urls-from-breaking-out-of-container/ */
-  overflow-wrap: break-word;
-  word-wrap: break-word;
-  -ms-word-break: break-all;
-  word-break: break-all;
-  /* biome-ignore lint/suspicious/noDuplicateProperties: intentional legacy fallback from the snippet above */
-  word-break: break-word;
-  -ms-hyphens: auto;
-  -moz-hyphens: auto;
-  -webkit-hyphens: auto;
-  hyphens: auto;
+/*
+ * Long domains break anywhere rather than overflow. No hyphens: an
+ * inserted one would read as part of the domain name.
+ */
+.url,
+.url-nolink {
+  overflow-wrap: anywhere;
 }
 
 .updated-at {
@@ -397,7 +347,7 @@ a {
 
 .trending__more,
 .nyord__more {
-  text-align: right;
+  text-align: end;
 }
 
 .nyord-page__back,
