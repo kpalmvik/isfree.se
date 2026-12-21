@@ -1,10 +1,11 @@
 :root {
   --color-sky: #1763a6;
-  --color-sky-light: #70a8d9;
+  /* Lightest blue that still meets WCAG AA (4.5:1) on --color-sky */
+  --color-sky-light: #cfe3f5;
   --color-light: #f2f2f2;
   --color-gold: #f2cc00;
-  --color-gold-dark: #9c9154;
-  --color-dusk: #999999;
+  /* Placeholder on --color-light: AA (4.89:1), but grayer than typed text */
+  --color-slate: #5c6b7a;
 }
 /*
  * Crossfade between pages on same-origin navigation. Both pages must opt in,
@@ -30,6 +31,12 @@ body {
 .content {
   max-width: 30rem;
   margin: 0 auto;
+}
+
+/* One focus ring for every focusable element, visible on blue and gold */
+:focus-visible {
+  outline: 3px solid var(--color-light);
+  outline-offset: 2px;
 }
 
 a {
@@ -187,18 +194,15 @@ a {
   border: 2px solid var(--color-gold);
   border-radius: 0.5rem;
   flex-grow: 1;
+  background-color: var(--color-light);
+  color: var(--color-sky);
 
   &::placeholder {
-    color: var(--color-dusk);
+    color: var(--color-slate);
   }
 
-  &:focus {
-    outline: none;
-    border-color: var(--color-gold-dark);
-
-    &::placeholder {
-      color: transparent;
-    }
+  &:focus::placeholder {
+    color: transparent;
   }
 }
 
