@@ -1,3 +1,44 @@
+/*
+ * Reset: only what this site relies on. It sits in a layer, so every
+ * unlayered rule below wins over it regardless of specificity.
+ */
+@layer reset {
+  *,
+  ::before,
+  ::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    font: 100% / 1.5 sans-serif;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    scrollbar-gutter: stable;
+  }
+
+  h1,
+  h2 {
+    font-size: inherit;
+  }
+
+  button,
+  input {
+    font: inherit;
+    color: inherit;
+  }
+
+  a {
+    text-decoration: none;
+  }
+
+  /* Two families stop browsers from shrinking monospace text */
+  code {
+    font-family: monospace, monospace;
+  }
+}
+
 :root {
   --color-sky: #1763a6;
   /* Lightest blue that still meets WCAG AA (4.5:1) on --color-sky */
@@ -57,7 +98,7 @@ a {
 
 .title {
   font-size: 3rem;
-  line-height: 3.5rem;
+  line-height: 1.15;
 }
 
 /*
@@ -66,7 +107,7 @@ a {
  */
 .page-header__title {
   font-size: 2.25rem;
-  line-height: 2.75rem;
+  line-height: 1.2;
 }
 
 .page-header__wordmark {
@@ -86,7 +127,7 @@ a {
 .instructions,
 .result-page__description {
   font-size: 1.3rem;
-  line-height: 1.9rem;
+  line-height: 1.45;
   font-weight: normal;
   margin: 0;
 }
@@ -241,7 +282,6 @@ a {
   margin: 0;
   padding-left: 1.5rem;
   list-style: circle;
-  line-height: 2rem;
 }
 
 @media (min-width: 500px) {
@@ -251,7 +291,7 @@ a {
 }
 
 .example__list-item {
-  line-height: 1.8rem;
+  line-height: 1.8;
   margin-bottom: 0.1rem;
 }
 
@@ -281,7 +321,7 @@ a {
 }
 
 .just-nu-page .trending__item {
-  line-height: 1.5rem;
+  line-height: 1.5;
   margin-bottom: 1.5rem;
 }
 

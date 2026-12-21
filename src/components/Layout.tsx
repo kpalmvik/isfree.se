@@ -23,7 +23,6 @@ const Layout: FC = ({
       <meta name="viewport" content="width=device-width, initial-scale=1" />
       <title>{pageTitlePrefix} | isfree.se</title>
       <meta name="robots" content={metaRobotsContent(noindex)} />
-      <link rel="stylesheet" href="/styles/sanitize.css" />
       <link rel="stylesheet" href="/styles/style.css" />
       <link
         rel="apple-touch-icon"
