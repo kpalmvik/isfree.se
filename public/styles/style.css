@@ -43,6 +43,14 @@
   --color-gold: #f2cc00;
   /* Placeholder on --color-light: AA (4.89:1), but grayer than typed text */
   --color-slate: #5c6b7a;
+
+  /* Type scale. Body text is 1rem, inherited from html. */
+  --text-sm: 0.8rem;
+  --text-lg: 1.2rem;
+  --text-xl: 1.3rem;
+  --text-2xl: 2.25rem;
+  /* 2.5rem on phones, growing to 3rem from about 670px wide */
+  --text-3xl: clamp(2.5rem, 1.75rem + 3vw, 3rem);
 }
 
 /*
@@ -104,9 +112,8 @@ p {
   text-wrap: pretty;
 }
 
-/* 2.5rem on phones, growing to 3rem from about 670px wide */
 .title {
-  font-size: clamp(2.5rem, 1.75rem + 3vw, 3rem);
+  font-size: var(--text-3xl);
   line-height: 1.15;
 }
 
@@ -115,7 +122,7 @@ p {
  * above a slightly smaller page title.
  */
 .page-header__title {
-  font-size: 2.25rem;
+  font-size: var(--text-2xl);
   line-height: 1.2;
 }
 
@@ -123,7 +130,7 @@ p {
   display: inline-block;
   color: var(--color-light);
   font-weight: bold;
-  font-size: 1.2rem;
+  font-size: var(--text-lg);
   text-decoration: none;
 
   &:hover,
@@ -134,7 +141,7 @@ p {
 
 .instructions,
 .result-page__description {
-  font-size: 1.3rem;
+  font-size: var(--text-xl);
   line-height: 1.45;
   font-weight: normal;
 }
@@ -203,7 +210,7 @@ p {
 }
 
 .search-form__label {
-  font-size: 1.2rem;
+  font-size: var(--text-lg);
   display: flex;
   gap: 0.3rem;
   align-items: center;
@@ -219,7 +226,7 @@ p {
 }
 
 .search-form__input {
-  font-size: 1.2rem;
+  font-size: var(--text-lg);
   padding: 0.2rem 0.3rem;
   border: 2px solid var(--color-gold);
   border-radius: 0.5rem;
@@ -237,7 +244,7 @@ p {
 }
 
 .search-form__submit {
-  font-size: 1.2rem;
+  font-size: var(--text-lg);
   padding: 0.2rem 1rem;
   border-radius: 0.5rem;
   border: 2px solid var(--color-gold);
@@ -256,7 +263,7 @@ p {
 /* A titled block of text: page sections, the usage help and the footer */
 .section__title {
   font-weight: bold;
-  font-size: 1.2rem;
+  font-size: var(--text-lg);
   margin-top: 1.5rem;
 }
 
@@ -327,7 +334,7 @@ p {
   justify-content: center;
   align-items: center;
   color: var(--color-sky-light);
-  font-size: 0.7rem;
+  font-size: var(--text-sm);
 
   @media (width >= 32rem) {
     flex-direction: row;
@@ -359,7 +366,7 @@ p {
 
 .updated-at {
   padding-top: 1rem;
-  font-size: 0.8rem;
+  font-size: var(--text-sm);
 }
 
 .back-link {
