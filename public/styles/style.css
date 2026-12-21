@@ -1,4 +1,3 @@
-/* Only what this site relies on; unlayered rules below always win */
 @layer reset {
   *,
   ::before,
@@ -15,15 +14,9 @@
     scrollbar-gutter: stable;
   }
 
-  h1,
-  h2 {
-    font-size: inherit;
-  }
-
   button,
   input {
     font: inherit;
-    color: inherit;
   }
 
   /* Two families stop browsers from shrinking monospace text */
