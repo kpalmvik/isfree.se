@@ -6,6 +6,16 @@
   --color-gold-dark: #9c9154;
   --color-dusk: #999999;
 }
+/*
+ * Crossfade between pages on same-origin navigation. Both pages must opt in,
+ * which they do by sharing this stylesheet. Left out for reduced motion.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+}
+
 :root,
 body {
   min-height: 100dvh;
