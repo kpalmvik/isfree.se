@@ -42,8 +42,9 @@ app.get("/", async (c) => {
   const [latestNyord] = allNyordYears;
   const { items: trending } = await getLatestRun(c.env.DB);
 
-  // The random picks below stay the same for everyone while it is cached.
-  c.header("Cache-Control", "public, max-age=3600");
+  // Short, so a blocked word or new picks show up soon: browsers keep it, and
+  // Cloudflare does not cache Worker HTML without Workers Cache.
+  c.header("Cache-Control", "public, max-age=300");
 
   return c.render(
     <Index

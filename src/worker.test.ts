@@ -18,9 +18,9 @@ describe("isfree.se", () => {
       expect(res.status).toBe(200);
     });
 
-    test("can be cached for an hour", async () => {
+    test("can be cached for five minutes", async () => {
       const res = await worker.request("/", {}, env);
-      expect(res.headers.get("Cache-Control")).toBe("public, max-age=3600");
+      expect(res.headers.get("Cache-Control")).toBe("public, max-age=300");
     });
 
     test("has a title", async () => {
