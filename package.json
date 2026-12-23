@@ -15,7 +15,7 @@
     "typecheck": "npx tsc --build --noEmit"
   },
   "dependencies": {
-    "hono": "^4.13.23",
+    "hono": "^4.13.26",
     "idna-uts46-hx": "^6.2.4",
     "luxon": "^3.7.2"
   },
