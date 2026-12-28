@@ -36,7 +36,7 @@ const nyord2026: NyordYear = {
 
 const nyord2025: NyordYear = {
   year: "2025",
-  link: "https://www.isof.se/svenska-spraket/nyord/nyordslistan-2025",
+  link: "https://www.isof.se/svenska-spraket/nyord/nyordslistor/nyordslistan-2025",
   words: [
     "ai-agent",
     "balkongkraftverk",
