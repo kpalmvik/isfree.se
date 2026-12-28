@@ -4,6 +4,36 @@ interface NyordYear {
   words: string[];
 }
 
+const nyord2026: NyordYear = {
+  year: "2026",
+  link: "https://www.isof.se/svenska-spraket/nyord/nyordslistan-2026",
+  words: [
+    "bensinpopulism",
+    "digital-koloni",
+    "drönarjägare",
+    "dö-med-noll",
+    "energivapenvila",
+    "förbrukningsagent",
+    "helveteslarv",
+    "identitetsplånbok",
+    "kajbalkong",
+    "larpa",
+    "livets-korridor",
+    "matbrus",
+    "mikrodrama",
+    "mogga",
+    "newsfluencer",
+    "sao-jobb",
+    "skavmaxa",
+    "slopaganda",
+    "swag-gap",
+    "tonårsutvisning",
+    "tvångsvegetarisk",
+    "ube",
+    "zombiesvamp",
+  ],
+};
+
 const nyord2025: NyordYear = {
   year: "2025",
   link: "https://www.isof.se/svenska-spraket/nyord/nyordslistan-2025",
@@ -204,6 +234,7 @@ const nyord2021: NyordYear = {
 };
 
 const allMostRecentFirst = [
+  nyord2026,
   nyord2025,
   nyord2024,
   nyord2023,
@@ -218,4 +249,5 @@ export {
   nyord2023,
   nyord2024,
   nyord2025,
+  nyord2026,
 };

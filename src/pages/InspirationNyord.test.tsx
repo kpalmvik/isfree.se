@@ -26,6 +26,7 @@ describe("InspirationNyord", () => {
       .getAllByRole("heading", { level: 2 })
       .map((heading) => heading.textContent);
     expect(years).toEqual([
+      "Nyord 2026",
       "Nyord 2025",
       "Nyord 2024",
       "Nyord 2023",
@@ -37,15 +38,15 @@ describe("InspirationNyord", () => {
   test("links each year to its nyordslista and each word to its domain page", () => {
     render(<InspirationNyord />);
 
-    const year = screen.getByRole("region", { name: "Nyord 2025" });
+    const year = screen.getByRole("region", { name: "Nyord 2026" });
     expect(
-      within(year).getByRole("link", { name: "nyordslistan\u00a02025" }),
+      within(year).getByRole("link", { name: "nyordslistan\u00a02026" }),
     ).toHaveAttribute(
       "href",
-      "https://www.isof.se/svenska-spraket/nyord/nyordslistan-2025",
+      "https://www.isof.se/svenska-spraket/nyord/nyordslistan-2026",
     );
     expect(
-      within(year).getByRole("link", { name: "vibbkodning.se" }),
-    ).toHaveAttribute("href", "/vibbkodning");
+      within(year).getByRole("link", { name: "dö-med-noll.se" }),
+    ).toHaveAttribute("href", "/dö-med-noll");
   });
 });

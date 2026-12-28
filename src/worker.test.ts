@@ -64,7 +64,7 @@ describe("isfree.se", () => {
     test("shows nine words from the latest nyordslista", async () => {
       const res = await worker.request("/", {}, env);
       const body = await res.text();
-      expect(body).toContain("Nyord 2025");
+      expect(body).toContain("Nyord 2026");
       expect(body.match(/class="[^"]*\bnyord__item\b/g)).toHaveLength(9);
       expect(body).toContain('href="/inspiration/nyord"');
     });
