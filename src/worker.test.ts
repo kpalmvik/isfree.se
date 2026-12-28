@@ -204,7 +204,7 @@ describe("isfree.se", () => {
       const body = await res.text();
 
       expect(body).toContain(
-        `<h1 class="title"><span class="url-nolink">${domain}</span> är inte ett giltigt domännamn!</h1>`,
+        `<h1 class="title"><span data-nosnippet="true"><span class="url-nolink">${domain}</span> är inte ett giltigt domännamn!</span></h1>`,
       );
       expectDomainTitle(body, domain);
     };

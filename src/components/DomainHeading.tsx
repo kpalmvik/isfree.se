@@ -27,8 +27,10 @@ const DomainHeading = ({
 
   return (
     <h1 className="title">
-      <span className="url-nolink">{domain}</span> är inte ett giltigt
-      domännamn!
+      <span data-nosnippet>
+        <span className="url-nolink">{domain}</span> är inte ett giltigt
+        domännamn!
+      </span>
     </h1>
   );
 };

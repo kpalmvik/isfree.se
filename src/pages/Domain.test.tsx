@@ -122,9 +122,7 @@ describe("Domain", () => {
 
     test("prevents the result title from being shown in search engine snippets", () => {
       render(<Domain domain="#invalid#" status="NOT_VALID" />);
-      expect(screen.getByRole("heading", { level: 1 })).not.toHaveAttribute(
-        "data-nosnippet",
-      );
+      expectHiddenFromSnippets("är inte ett giltigt domännamn!");
     });
 
     test("prevents the main content from being shown in search engine snippets", () => {
