@@ -4,13 +4,13 @@ import Domain from "./Domain.tsx";
 
 describe("Domain", () => {
   test.each<Status>(["FREE", "OCCUPIED", "NOT_VALID"])(
-    "shows the isfree.se word mark in the header, linking to the start page, when the status is %s",
+    "shows the isfree.se/ word mark in the header, linking to the start page, when the status is %s",
     (status) => {
       render(<Domain domain="example.se" status={status} />);
 
       expect(
         within(screen.getByRole("banner")).getByRole("link", {
-          name: "isfree.se",
+          name: "isfree.se/",
         }),
       ).toHaveAttribute("href", "/");
     },

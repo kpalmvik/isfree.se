@@ -17,7 +17,7 @@ const Domain = ({ domain, status }: Props) => {
   return (
     <>
       <header>
-        <Wordmark />
+        <Wordmark trailingSlash />
         <div className="sr-only">Är {domain} ledig?</div>
         <DomainHeading domain={domain} status={status} />
       </header>

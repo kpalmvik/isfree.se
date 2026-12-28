@@ -118,6 +118,10 @@ p {
   }
 }
 
+.wordmark__slash {
+  margin-inline-start: 0.2em;
+}
+
 .instructions,
 .result-page__description {
   font-size: var(--text-xl);
