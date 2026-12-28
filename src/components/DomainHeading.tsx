@@ -7,16 +7,20 @@ const DomainHeading = ({
 }) => {
   if (status === "FREE") {
     return (
-      <h1 className="title" data-nosnippet>
-        <span className="url-nolink">{domain}</span> är ledig!
+      <h1 className="title">
+        <span data-nosnippet>
+          <span className="url-nolink">{domain}</span> är ledig!
+        </span>
       </h1>
     );
   }
 
   if (status === "OCCUPIED") {
     return (
-      <h1 className="title" data-nosnippet>
-        <span className="url-nolink">{domain}</span> är upptagen!
+      <h1 className="title">
+        <span data-nosnippet>
+          <span className="url-nolink">{domain}</span> är upptagen!
+        </span>
       </h1>
     );
   }

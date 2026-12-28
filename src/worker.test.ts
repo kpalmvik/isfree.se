@@ -53,7 +53,7 @@ describe("isfree.se", () => {
       const res = await worker.request("/", {}, env);
       const body = await res.text();
       expect(body).toContain(
-        '<p class="footer__version" data-nosnippet="true">',
+        '<div class="footer__version" data-nosnippet="true">',
       );
     });
 
@@ -184,7 +184,7 @@ describe("isfree.se", () => {
       const body = await res.text();
 
       expect(body).toContain(
-        `<h1 class="title" data-nosnippet="true"><span class="url-nolink">${domain}</span> är ledig!</h1>`,
+        `<h1 class="title"><span data-nosnippet="true"><span class="url-nolink">${domain}</span> är ledig!</span></h1>`,
       );
       expectDomainTitle(body, domain);
     };
@@ -194,7 +194,7 @@ describe("isfree.se", () => {
       const body = await res.text();
 
       expect(body).toContain(
-        `<h1 class="title" data-nosnippet="true"><span class="url-nolink">${domain}</span> är upptagen!</h1>`,
+        `<h1 class="title"><span data-nosnippet="true"><span class="url-nolink">${domain}</span> är upptagen!</span></h1>`,
       );
       expectDomainTitle(body, domain);
     };

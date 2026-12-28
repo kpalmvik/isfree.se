@@ -58,12 +58,12 @@ const Layout: FC = ({
           </li>
           {trunkver && (
             <li>
-              <p className="footer__version" data-nosnippet>
+              <div className="footer__version" data-nosnippet>
                 <a href="https://trunkver.org/" target="_blank" rel="noopener">
                   TrunkVer
                 </a>{" "}
                 <code>{trunkver}</code>
-              </p>
+              </div>
             </li>
           )}
         </ul>

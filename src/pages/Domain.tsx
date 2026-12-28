@@ -21,8 +21,10 @@ const Domain = ({ domain, status }: Props) => {
         <div className="sr-only">Är {domain} ledig?</div>
         <DomainHeading domain={domain} status={status} />
       </header>
-      <main data-nosnippet>
-        <DomainResult domain={domain} status={status} />
+      <main>
+        <div data-nosnippet>
+          <DomainResult domain={domain} status={status} />
+        </div>
       </main>
       <footer>
         <Instructions />

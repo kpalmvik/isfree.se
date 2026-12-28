@@ -2,6 +2,16 @@ import { render, screen, within } from "@testing-library/react";
 import { describe, expect, test } from "vitest";
 import Domain from "./Domain.tsx";
 
+// Google ignores data-nosnippet on any other element
+const expectHiddenFromSnippets = (text: string) =>
+  expect(
+    screen
+      .getByText(text)
+      .closest(
+        "span[data-nosnippet], div[data-nosnippet], section[data-nosnippet]",
+      ),
+  ).not.toBeNull();
+
 describe("Domain", () => {
   test.each<Status>(["FREE", "OCCUPIED", "NOT_VALID"])(
     "shows the isfree.se/ word mark in the header, linking to the start page, when the status is %s",
@@ -33,14 +43,12 @@ describe("Domain", () => {
 
     test("prevents the result title from being shown in search engine snippets", () => {
       render(<Domain domain="available.se" status="FREE" />);
-      expect(screen.getByRole("heading", { level: 1 })).toHaveAttribute(
-        "data-nosnippet",
-      );
+      expectHiddenFromSnippets("är ledig!");
     });
 
     test("prevents the main content from being shown in search engine snippets", () => {
       render(<Domain domain="available.se" status="FREE" />);
-      expect(screen.getByRole("main")).toHaveAttribute("data-nosnippet");
+      expectHiddenFromSnippets("Den här domänen går att registrera 👍");
     });
   });
 
@@ -81,14 +89,12 @@ describe("Domain", () => {
 
     test("prevents the result title from being shown in search engine snippets", () => {
       render(<Domain domain="example.se" status="OCCUPIED" />);
-      expect(screen.getByRole("heading", { level: 1 })).toHaveAttribute(
-        "data-nosnippet",
-      );
+      expectHiddenFromSnippets("är upptagen!");
     });
 
     test("prevents the main content from being shown in search engine snippets", () => {
       render(<Domain domain="example.se" status="OCCUPIED" />);
-      expect(screen.getByRole("main")).toHaveAttribute("data-nosnippet");
+      expectHiddenFromSnippets("Den här domänen har redan registrerats 😞");
     });
   });
 
@@ -118,7 +124,9 @@ describe("Domain", () => {
 
     test("prevents the main content from being shown in search engine snippets", () => {
       render(<Domain domain="#invalid#" status="NOT_VALID" />);
-      expect(screen.getByRole("main")).toHaveAttribute("data-nosnippet");
+      expectHiddenFromSnippets(
+        "Den här domänen går av någon anledning inte att registrera 😬",
+      );
     });
   });
 });
