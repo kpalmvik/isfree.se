@@ -147,6 +147,14 @@ p {
     margin-inline: auto;
   }
 
+  .index-page .title {
+    font-size: 3.5rem;
+  }
+
+  .index-page .instructions {
+    font-size: 1.5rem;
+  }
+
   .index-page__example,
   .index-page__mcp,
   body:has(.index-page) .footer {
