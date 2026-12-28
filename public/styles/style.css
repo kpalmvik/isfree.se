@@ -160,8 +160,7 @@ p {
   }
 
   .index-page__example,
-  .index-page__mcp,
-  body:has(.index-page) .footer {
+  .index-page__mcp {
     max-width: 40rem;
     margin-inline: auto;
   }
@@ -298,6 +297,10 @@ p {
 .footer {
   max-width: 30rem;
   margin-inline: auto;
+
+  @media (width >= 64rem) {
+    max-width: 40rem;
+  }
 }
 
 .footer__details {
