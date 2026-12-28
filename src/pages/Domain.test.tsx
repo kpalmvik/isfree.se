@@ -1,8 +1,21 @@
-import { render, screen } from "@testing-library/react";
+import { render, screen, within } from "@testing-library/react";
 import { describe, expect, test } from "vitest";
 import Domain from "./Domain.tsx";
 
 describe("Domain", () => {
+  test.each<Status>(["FREE", "OCCUPIED", "NOT_VALID"])(
+    "shows the isfree.se word mark in the header, linking to the start page, when the status is %s",
+    (status) => {
+      render(<Domain domain="example.se" status={status} />);
+
+      expect(
+        within(screen.getByRole("banner")).getByRole("link", {
+          name: "isfree.se",
+        }),
+      ).toHaveAttribute("href", "/");
+    },
+  );
+
   describe("when the domain is not registered", () => {
     test("renders a heading that says that it is free", () => {
       render(<Domain domain="available.se" status="FREE" />);

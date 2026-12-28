@@ -2,6 +2,7 @@ import { DateTime } from "luxon";
 import DomainHeading from "../components/DomainHeading";
 import DomainResult from "../components/DomainResult";
 import Instructions from "../components/Instructions";
+import Wordmark from "../components/Wordmark";
 
 interface Props {
   domain: string;
@@ -16,6 +17,7 @@ const Domain = ({ domain, status }: Props) => {
   return (
     <>
       <header>
+        <Wordmark />
         <div className="sr-only">Är {domain} ledig?</div>
         <DomainHeading domain={domain} status={status} />
       </header>
