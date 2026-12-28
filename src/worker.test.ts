@@ -37,6 +37,18 @@ describe("isfree.se", () => {
       expect(body).toContain('<h1 class="title">isfree.se</h1>');
     });
 
+    test("only links to icons and other static files that exist", async () => {
+      const res = await worker.request("/", {}, env);
+      const body = await res.text();
+      const linkedFiles = [
+        ...body.matchAll(/<link [^>]*href="\/([^"]+)"/g),
+      ].map(([, file]) => file);
+      expect(linkedFiles).toContain("apple-touch-icon.png");
+      expect(env.TEST_PUBLIC_FILES).toEqual(
+        expect.arrayContaining(linkedFiles),
+      );
+    });
+
     test("is preventing the trunkver from being snippeted", async () => {
       const res = await worker.request("/", {}, env);
       const body = await res.text();

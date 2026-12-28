@@ -11,5 +11,7 @@ declare namespace Cloudflare {
     JUDGE_MODEL: string;
     // Test-only: set by vitest.worker.config.ts for the migrations setup file.
     TEST_MIGRATIONS: import("cloudflare:test").D1Migration[];
+    // Test-only: paths in public, set by vitest.worker.config.ts.
+    TEST_PUBLIC_FILES: string[];
   }
 }
