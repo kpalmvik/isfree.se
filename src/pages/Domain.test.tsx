@@ -3,7 +3,7 @@ import { describe, expect, test } from "vitest";
 import Domain from "./Domain.tsx";
 
 // Google ignores data-nosnippet on any other element
-const expectHiddenFromSnippets = (text: string) =>
+const expectHiddenFromSnippets = (text: string | RegExp) =>
   expect(
     screen
       .getByText(text)
@@ -25,6 +25,11 @@ describe("Domain", () => {
       ).toHaveAttribute("href", "/");
     },
   );
+
+  test("prevents the time of the lookup from being shown in search engine snippets", () => {
+    render(<Domain domain="example.se" status="FREE" />);
+    expectHiddenFromSnippets(/^Informationen uppdaterades/);
+  });
 
   describe("when the domain is not registered", () => {
     test("renders a heading that says that it is free", () => {

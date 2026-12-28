@@ -28,7 +28,9 @@ const Domain = ({ domain, status }: Props) => {
       </main>
       <footer>
         <Instructions />
-        <div className="updated-at">Informationen uppdaterades {updatedAt}</div>
+        <div className="updated-at" data-nosnippet>
+          Informationen uppdaterades {updatedAt}
+        </div>
       </footer>
     </>
   );
