@@ -303,7 +303,7 @@ describe("isfree.se", () => {
       expect(res.status).toBe(200);
       const body = await res.text();
       expect(body).toContain(
-        `<h1 class="title"><span class="url-nolink">example.se</span> är inte ett giltigt domännamn!</h1>`,
+        `<h1 class="title"><span data-nosnippet="true"><span class="url-nolink">example.se</span> är inte ett giltigt domännamn!</span></h1>`,
       );
     });
 
@@ -320,7 +320,7 @@ describe("isfree.se", () => {
       expect(res.status).toBe(200);
       const body = await res.text();
       expect(body).toContain(
-        `<h1 class="title"><span class="url-nolink">example.se</span> är inte ett giltigt domännamn!</h1>`,
+        `<h1 class="title"><span data-nosnippet="true"><span class="url-nolink">example.se</span> är inte ett giltigt domännamn!</span></h1>`,
       );
     });
   });
