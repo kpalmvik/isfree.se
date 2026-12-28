@@ -233,6 +233,17 @@ describe("isfree.se", () => {
       await expectNotValidDomainPage(res, "😁.se");
     });
 
+    test.each<Status>(["FREE", "OCCUPIED"])(
+      "has a meta description that does not reveal the result when the status is %s",
+      async (status) => {
+        mockResponse("example.se", status);
+        const res = await worker.request("/example.se", {}, env);
+        expect(await res.text()).toContain(
+          '<meta name="description" content="Se direkt om example.se är ledig att registrera eller redan upptagen."/>',
+        );
+      },
+    );
+
     test("404 on /example.se/something", async () => {
       const res = await worker.request("/example.se/something", {}, env);
       expect(res.status).toBe(404);

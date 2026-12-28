@@ -80,6 +80,7 @@ app.get("/:domain{([^/]+[.]se)$}", async (c) => {
 
   return c.render(<Domain domain={domain} status={status} />, {
     pageTitlePrefix: `Är ${domain} ledig?`,
+    description: `Se direkt om ${domain} är ledig att registrera eller redan upptagen.`,
     noindex: !isIndexable(domain),
   });
 });

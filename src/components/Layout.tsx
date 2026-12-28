@@ -2,6 +2,7 @@ import type { FC, ReactElement } from "hono/jsx";
 
 export interface Props {
   pageTitlePrefix?: string;
+  description?: string;
   noindex?: boolean;
   trunkver?: string;
   children?: ReactElement;
@@ -13,6 +14,7 @@ const metaRobotsContent = (noindex: boolean) => {
 
 const Layout: FC = ({
   pageTitlePrefix = "Kolla snabbt om en svensk .se-domän är ledig!",
+  description,
   noindex = false,
   trunkver,
   children,
@@ -22,6 +24,7 @@ const Layout: FC = ({
       <meta charSet="UTF-8" />
       <meta name="viewport" content="width=device-width, initial-scale=1" />
       <title>{pageTitlePrefix} | isfree.se</title>
+      {description && <meta name="description" content={description} />}
       <meta name="robots" content={metaRobotsContent(noindex)} />
       <link rel="stylesheet" href="/styles/style.css" />
       <link
